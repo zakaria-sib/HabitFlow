@@ -32,7 +32,6 @@
     <dimen name="button_height">52dp</dimen>
     <dimen name="input_height">52dp</dimen>
     <dimen name="icon_size">24dp</dimen>
-    <dimen name="icon_small">18dp</dimen>
     <dimen name="icon_circle">44dp</dimen>
     <dimen name="logo_size">88dp</dimen>
     <dimen name="avatar_size">96dp</dimen>

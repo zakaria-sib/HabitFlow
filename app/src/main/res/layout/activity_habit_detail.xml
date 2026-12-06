@@ -68,16 +68,14 @@
                             android:layout_height="wrap_content"
                             android:textColor="@color/white"
                             android:textSize="@dimen/text_title"
-                            android:textStyle="bold"
-                            tools:text="Boire de l'eau" />
+                            android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/text_category"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:textColor="@color/header_text_secondary"
-                            android:textSize="@dimen/text_body"
-                            tools:text="Santé · Quotidienne" />
+                            android:textSize="@dimen/text_body" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -90,8 +88,7 @@
                     android:gravity="center_vertical"
                     android:textColor="@color/white"
                     android:textSize="@dimen/text_subtitle"
-                    app:drawableStartCompat="@drawable/ic_flag"
-                    tools:text="8 verres par jour" />
+                    app:drawableStartCompat="@drawable/ic_flag" />
 
                 <TextView
                     android:id="@+id/text_reminder"
@@ -102,8 +99,7 @@
                     android:gravity="center_vertical"
                     android:textColor="@color/white"
                     android:textSize="@dimen/text_body"
-                    app:drawableStartCompat="@drawable/ic_alarm"
-                    tools:text="Rappel à 09:00" />
+                    app:drawableStartCompat="@drawable/ic_alarm" />
 
                 <TextView
                     android:id="@+id/text_start_date"
@@ -114,8 +110,7 @@
                     android:gravity="center_vertical"
                     android:textColor="@color/header_text_secondary"
                     android:textSize="@dimen/text_body"
-                    app:drawableStartCompat="@drawable/ic_calendar"
-                    tools:text="Depuis le 6 oct. 2026" />
+                    app:drawableStartCompat="@drawable/ic_calendar" />
             </LinearLayout>
 
             <!-- Trois indicateurs : série actuelle, meilleure série, série visée -->
@@ -145,8 +140,7 @@
                         android:textSize="@dimen/text_headline"
                         android:textStyle="bold"
                         app:drawableStartCompat="@drawable/ic_fire"
-                        app:drawableTint="@color/accent"
-                        tools:text="4" />
+                        app:drawableTint="@color/accent" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -176,8 +170,7 @@
                         android:textSize="@dimen/text_headline"
                         android:textStyle="bold"
                         app:drawableStartCompat="@drawable/ic_cat_other"
-                        app:drawableTint="@color/primary"
-                        tools:text="18" />
+                        app:drawableTint="@color/primary" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -206,8 +199,7 @@
                         android:textSize="@dimen/text_headline"
                         android:textStyle="bold"
                         app:drawableStartCompat="@drawable/ic_flag"
-                        app:drawableTint="@color/text_secondary"
-                        tools:text="30" />
+                        app:drawableTint="@color/text_secondary" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -242,8 +234,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_s"
-                    android:textAppearance="@style/TextAppearance.HabitFlow.Body"
-                    tools:text="4 / 30 jours consécutifs (13 %)" />
+                    android:textAppearance="@style/TextAppearance.HabitFlow.Body" />
 
                 <CheckBox
                     android:id="@+id/check_done_today"
@@ -289,8 +280,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_s"
                     android:gravity="center"
-                    android:textAppearance="@style/TextAppearance.HabitFlow.Body"
-                    tools:text="5 jours réalisés sur 7 prévus — 71 %" />
+                    android:textAppearance="@style/TextAppearance.HabitFlow.Body" />
 
                 <!-- Légende des pastilles -->
                 <LinearLayout
@@ -354,7 +344,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/space_s"
                     android:layout_weight="1"
-                    android:text="@string/action_delete" />
+                    android:drawablePadding="@dimen/space_xs"
+                    android:text="@string/action_delete"
+                    app:drawableStartCompat="@drawable/ic_delete"
+                    app:drawableTint="@color/error" />
 
                 <Button
                     android:id="@+id/button_edit"
@@ -363,7 +356,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/space_s"
                     android:layout_weight="1"
-                    android:text="@string/action_edit" />
+                    android:drawablePadding="@dimen/space_xs"
+                    android:text="@string/action_edit"
+                    app:drawableStartCompat="@drawable/ic_edit"
+                    app:drawableTint="@color/white" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
