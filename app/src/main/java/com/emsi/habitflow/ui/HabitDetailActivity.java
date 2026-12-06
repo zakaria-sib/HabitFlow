@@ -43,7 +43,7 @@ public class HabitDetailActivity extends BaseActivity {
     /** Nombre de jours affichés dans l'historique. */
     private static final int HISTORY_SHOWN = 7;
 
-    private int habitId;
+    private long habitId;
     private Habit habit;
 
     private ImageView imageCategory;
@@ -74,7 +74,7 @@ public class HabitDetailActivity extends BaseActivity {
         setContentView(R.layout.activity_habit_detail);
 
         // Données reçues de MainActivity : identifiant et nom
-        habitId = getIntent().getIntExtra(Extras.HABIT_ID, -1);
+        habitId = getIntent().getLongExtra(Extras.HABIT_ID, -1);
         String habitName = getIntent().getStringExtra(Extras.HABIT_NAME);
         setupToolbar(habitName != null ? habitName : getString(R.string.app_name), true);
 

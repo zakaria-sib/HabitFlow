@@ -33,7 +33,20 @@ public class Habit {
     public static final int FREQUENCY_DAILY = 0;
     public static final int FREQUENCY_WEEKLY = 1;
 
-    private int id;
+    /**
+     * Codes stockés dans la base (colonnes categorie, objectif_unite, frequence),
+     * dans le même ordre que R.array.habit_categories / R.array.habit_units :
+     * la base reste lisible et indépendante de la langue de l'interface.
+     */
+    public static final String[] CATEGORY_CODES = {
+            "SANTE", "SPORT", "ETUDES", "BIEN_ETRE", "PRODUCTIVITE", "AUTRE"
+    };
+    public static final String[] UNIT_CODES = {
+            "VERRES", "MINUTES", "HEURES", "PAS", "PAGES", "FOIS"
+    };
+    public static final String[] FREQUENCY_CODES = {"DAILY", "WEEKLY"};
+
+    private long id;
     private String name;
     private int categoryIndex;
     private int target;
@@ -181,11 +194,45 @@ public class Habit {
     }
 
     // ---------------------------------------------------------------------
+    // Conversions modèle <-> base de données
+    // ---------------------------------------------------------------------
+
+    /** Index d'un code dans un tableau de codes ({@code defaultIndex} si inconnu). */
+    public static int indexOfCode(String[] codes, String code, int defaultIndex) {
+        for (int i = 0; i < codes.length; i++) {
+            if (codes[i].equals(code)) {
+                return i;
+            }
+        }
+        return defaultIndex;
+    }
+
+    /** Code d'un index (dernier code, « AUTRE » / « FOIS », si l'index est hors limites). */
+    public static String codeAt(String[] codes, int index) {
+        return index >= 0 && index < codes.length ? codes[index] : codes[codes.length - 1];
+    }
+
+    /** Jours concernés sous forme de 7 caractères '0'/'1' (lundi -> dimanche), ex. « 1010100 ». */
+    public String getDaysMask() {
+        StringBuilder sb = new StringBuilder(DAYS_IN_WEEK);
+        for (boolean day : days) {
+            sb.append(day ? '1' : '0');
+        }
+        return sb.toString();
+    }
+
+    public void setDaysMask(String mask) {
+        for (int i = 0; i < DAYS_IN_WEEK; i++) {
+            days[i] = mask != null && i < mask.length() && mask.charAt(i) == '1';
+        }
+    }
+
+    // ---------------------------------------------------------------------
     // Accesseurs
     // ---------------------------------------------------------------------
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
 
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }

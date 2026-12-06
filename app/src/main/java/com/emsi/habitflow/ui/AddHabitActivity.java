@@ -105,7 +105,7 @@ public class AddHabitActivity extends BaseActivity {
 
         // Données reçues : mode « ajout » ou « modification » + identifiant
         String mode = getIntent().getStringExtra(Extras.MODE);
-        int habitId = getIntent().getIntExtra(Extras.HABIT_ID, -1);
+        long habitId = getIntent().getLongExtra(Extras.HABIT_ID, -1);
         editMode = Extras.MODE_EDIT.equals(mode);
         if (editMode) {
             Habit original = HabitRepository.getInstance().getById(habitId);

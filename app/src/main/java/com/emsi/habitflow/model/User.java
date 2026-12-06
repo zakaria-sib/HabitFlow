@@ -21,6 +21,22 @@ public class User {
     public static final int GOAL_PRODUCTIVITY = 1;
     public static final int GOAL_WELLBEING = 2;
 
+    /** Codes stockés dans la colonne objectif_principal (même ordre que R.array.user_goals). */
+    public static final String[] GOAL_CODES = {"SANTE", "PRODUCTIVITE", "BIEN_ETRE"};
+
+    public static String goalCode(int goal) {
+        return goal >= 0 && goal < GOAL_CODES.length ? GOAL_CODES[goal] : GOAL_CODES[0];
+    }
+
+    public static int goalIndex(String code) {
+        for (int i = 0; i < GOAL_CODES.length; i++) {
+            if (GOAL_CODES[i].equals(code)) {
+                return i;
+            }
+        }
+        return GOAL_HEALTH;
+    }
+
     private final String name;
     private final String email;
     private final String password;

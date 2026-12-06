@@ -27,7 +27,7 @@ public final class HabitRepository {
     private static HabitRepository instance;
 
     private final List<Habit> habits;
-    private int nextId;
+    private long nextId;
 
     private HabitRepository() {
         habits = FakeData.createHabits();
@@ -47,7 +47,7 @@ public final class HabitRepository {
     }
 
     @Nullable
-    public Habit getById(int id) {
+    public Habit getById(long id) {
         for (Habit h : habits) {
             if (h.getId() == id) {
                 return h;
@@ -73,14 +73,14 @@ public final class HabitRepository {
         }
     }
 
-    public void delete(int id) {
+    public void delete(long id) {
         Habit h = getById(id);
         if (h != null) {
             habits.remove(h);
         }
     }
 
-    public void setDoneToday(int id, boolean done) {
+    public void setDoneToday(long id, boolean done) {
         Habit h = getById(id);
         if (h != null) {
             h.setDoneToday(done);

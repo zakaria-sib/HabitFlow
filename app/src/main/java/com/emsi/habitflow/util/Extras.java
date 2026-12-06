@@ -23,7 +23,10 @@ public final class Extras {
     public static final String MODE_ADD = "add";
     public static final String MODE_EDIT = "edit";
 
-    /** Identifiant (int) et nom de l'habitude (Main -> Detail, Main/Detail -> AddHabit). */
+    /**
+     * Identifiant (long : colonne id / _id de SQLite) et nom de l'habitude
+     * (Main -> Detail, Main/Detail -> AddHabit).
+     */
     public static final String HABIT_ID = "habit_id";
     public static final String HABIT_NAME = "habit_name";
 
