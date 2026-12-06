@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : HabitFlow
+  Fichier : activity_profile.xml
+  Description : Interface du profil : avatar, nom, e-mail, objectif principal,
+                heure de rappel par défaut et bouton de déconnexion
+  Responsable(s) :
+   - NOM Prénom
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.ProfileActivity">
+
+    <include layout="@layout/view_toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_l">
+
+            <!-- Identité -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_header"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="@dimen/space_xl">
+
+                <ImageView
+                    android:layout_width="@dimen/avatar_size"
+                    android:layout_height="@dimen/avatar_size"
+                    android:background="@drawable/bg_avatar"
+                    android:contentDescription="@string/cd_avatar"
+                    android:padding="@dimen/space_l"
+                    android:src="@drawable/ic_person"
+                    app:tint="@color/primary" />
+
+                <TextView
+                    android:id="@+id/text_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/text_title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/text_email"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawablePadding="@dimen/space_s"
+                    android:gravity="center_vertical"
+                    android:textColor="@color/header_text_secondary"
+                    android:textSize="@dimen/text_body"
+                    app:drawableStartCompat="@drawable/ic_email"
+                    app:drawableTint="@color/header_text_secondary" />
+
+                <TextView
+                    android:id="@+id/text_goal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:background="@drawable/bg_chip"
+                    android:paddingStart="@dimen/space_m"
+                    android:paddingTop="@dimen/space_xs"
+                    android:paddingEnd="@dimen/space_m"
+                    android:paddingBottom="@dimen/space_xs"
+                    android:textColor="@color/accent_dark"
+                    android:textSize="@dimen/text_caption"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Paramètres -->
+            <LinearLayout
+                style="@style/HabitFlow.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_l"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/HabitFlow.SectionTitle"
+                    android:text="@string/profile_settings_title" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/icon_circle"
+                        android:layout_height="@dimen/icon_circle"
+                        android:background="@drawable/bg_icon_circle"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/space_m"
+                        android:src="@drawable/ic_alarm"
+                        app:tint="@color/primary" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_m"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/profile_default_reminder"
+                            android:textAppearance="@style/TextAppearance.HabitFlow.Subtitle" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/profile_default_reminder_hint"
+                            android:textAppearance="@style/TextAppearance.HabitFlow.Caption" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/button_default_reminder"
+                        style="@style/Widget.HabitFlow.Button.Outline"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="0dp"
+                        android:paddingStart="@dimen/space_l"
+                        android:paddingEnd="@dimen/space_l" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Activité -->
+            <LinearLayout
+                style="@style/HabitFlow.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_l"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/HabitFlow.SectionTitle"
+                    android:text="@string/profile_activity_title" />
+
+                <TextView
+                    android:id="@+id/text_activity"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.HabitFlow.Body" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/button_logout"
+                style="@style/Widget.HabitFlow.Button.Danger"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                android:drawablePadding="@dimen/space_s"
+                android:text="@string/action_logout"
+                app:drawableStartCompat="@drawable/ic_logout"
+                app:drawableTint="@color/error" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

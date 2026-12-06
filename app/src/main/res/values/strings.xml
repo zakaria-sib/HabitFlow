@@ -188,4 +188,18 @@
     <string name="stats_col_rate">Taux</string>
     <string name="stats_empty">Aucune habitude à analyser pour le moment.</string>
     <string name="format_stats_best_habit">Habitude la plus régulière : %1$s (%2$d %%)</string>
+
+    <!-- F9 : Profil et paramètres (ProfileActivity) -->
+    <string name="title_profile">Mon profil</string>
+    <string name="cd_avatar">Photo de profil</string>
+    <string name="format_profile_goal">Objectif principal : %1$s</string>
+    <string name="profile_settings_title">Paramètres</string>
+    <string name="profile_default_reminder">Heure de rappel par défaut</string>
+    <string name="profile_default_reminder_hint">Proposée pour chaque nouvelle habitude</string>
+    <string name="profile_activity_title">Mon activité</string>
+    <string name="format_profile_activity">%1$d habitude(s) suivie(s) · %2$d réalisée(s) aujourd\'hui</string>
+    <string name="toast_default_reminder_saved">Rappel par défaut : %1$s</string>
+    <string name="action_logout">Se déconnecter</string>
+    <string name="dialog_logout_title">Se déconnecter ?</string>
+    <string name="dialog_logout_message">Vous devrez saisir à nouveau votre e-mail et votre mot de passe.</string>
 </resources>
