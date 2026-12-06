@@ -3,7 +3,10 @@
  * Fichier : ExampleInstrumentedTest.java
  * Description : Test instrumenté d'exemple (vérifie le nom du package sur un appareil)
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
+ * - CHAFIQ Oussama
+ * - ELJAATI Yahya
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow;
 

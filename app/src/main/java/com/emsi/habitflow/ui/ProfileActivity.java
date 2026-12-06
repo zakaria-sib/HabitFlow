@@ -5,7 +5,7 @@
  *               rappel par défaut (TimePickerDialog) et déconnexion confirmée
  *               par AlertDialog
  * Responsable(s) :
- * - NOM Prénom
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.ui;
 

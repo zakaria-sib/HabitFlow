@@ -4,7 +4,10 @@
   Fichier : bg_input.xml
   Description : Shape (selector) des champs de saisie : fond blanc arrondi, contour vert épais quand le champ a le focus
   Responsable(s) :
-   - NOM Prénom
+   - SIBOUSSE Zakaria
+   - CHAFIQ Oussama
+   - ELJAATI Yahya
+   - LOUFRANI Youness
 -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_focused="true">

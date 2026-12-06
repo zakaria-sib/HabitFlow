@@ -5,7 +5,7 @@
  *               séries, barre de progression, historique des 7 derniers jours,
  *               modification et suppression confirmée par AlertDialog
  * Responsable(s) :
- * - NOM Prénom
+ * - ELJAATI Yahya
  */
 package com.emsi.habitflow.ui;
 

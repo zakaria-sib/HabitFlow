@@ -4,7 +4,10 @@
   Fichier : bg_card.xml
   Description : Shape des cartes : rectangle blanc arrondi avec fin contour
   Responsable(s) :
-   - NOM Prénom
+   - SIBOUSSE Zakaria
+   - CHAFIQ Oussama
+   - ELJAATI Yahya
+   - LOUFRANI Youness
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">

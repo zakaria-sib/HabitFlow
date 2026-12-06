@@ -5,7 +5,7 @@
   Description : Déclaration de l'application, du thème unique et des 7 activités
                 (LoginActivity est l'activité de lancement)
   Responsable(s) :
-   - NOM Prénom
+   - SIBOUSSE Zakaria
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 

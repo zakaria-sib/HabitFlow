@@ -4,7 +4,10 @@
  * Description : Conversion d'une habitude en textes et icônes affichables
  *               (catégorie, unité, objectif, fréquence, rappel)
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
+ * - CHAFIQ Oussama
+ * - ELJAATI Yahya
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.util;
 

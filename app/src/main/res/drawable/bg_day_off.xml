@@ -4,7 +4,10 @@
   Fichier : bg_day_off.xml
   Description : Pastille ovale grise : jour non prévu (ou avant la date de début)
   Responsable(s) :
-   - NOM Prénom
+   - SIBOUSSE Zakaria
+   - CHAFIQ Oussama
+   - ELJAATI Yahya
+   - LOUFRANI Youness
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="oval">

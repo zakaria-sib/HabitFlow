@@ -6,7 +6,7 @@
                 objectif chiffré et unité, série visée, fréquence, jours
                 (TableLayout de CheckBox), date de début et rappel
   Responsable(s) :
-   - NOM Prénom
+   - ELJAATI Yahya
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

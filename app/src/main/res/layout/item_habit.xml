@@ -6,7 +6,7 @@
                 icône de catégorie, nom, objectif, série et bouton « ⋮ »
                 (PopupMenu)
   Responsable(s) :
-   - NOM Prénom
+   - CHAFIQ Oussama
 -->
 <!-- La CheckBox et l'ImageButton sont focusable="false" : sinon ils captent
      le focus et le clic sur la ligne (OnItemClickListener) ne fonctionne plus. -->

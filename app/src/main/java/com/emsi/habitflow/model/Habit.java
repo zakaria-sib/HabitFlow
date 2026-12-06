@@ -4,7 +4,10 @@
  * Description : Modèle d'une habitude (objectif chiffré, fréquence, jours,
  *               rappel, historique des 30 derniers jours) et calcul des séries
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
+ * - CHAFIQ Oussama
+ * - ELJAATI Yahya
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.model;
 

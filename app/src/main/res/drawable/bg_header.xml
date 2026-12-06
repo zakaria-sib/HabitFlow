@@ -4,7 +4,10 @@
   Fichier : bg_header.xml
   Description : Shape en dégradé vert de l'en-tête du tableau de bord et du profil
   Responsable(s) :
-   - NOM Prénom
+   - SIBOUSSE Zakaria
+   - CHAFIQ Oussama
+   - ELJAATI Yahya
+   - LOUFRANI Youness
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">

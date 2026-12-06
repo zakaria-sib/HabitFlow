@@ -5,7 +5,7 @@
   Description : Barre d'application verte réutilisable (FrameLayout + Toolbar),
                 incluse en haut de chaque écran avec <include>
   Responsable(s) :
-   - NOM Prénom
+   - SIBOUSSE Zakaria
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

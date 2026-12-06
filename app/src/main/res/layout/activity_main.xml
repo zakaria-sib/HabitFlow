@@ -6,7 +6,7 @@
                 salutation, progression du jour, liste des habitudes
                 (ListView) et bouton flottant « + » superposé (FrameLayout)
   Responsable(s) :
-   - NOM Prénom
+   - CHAFIQ Oussama
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

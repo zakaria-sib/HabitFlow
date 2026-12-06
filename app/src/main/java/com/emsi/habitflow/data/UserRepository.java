@@ -4,7 +4,10 @@
  * Description : Gestion des comptes en mémoire (authentification, inscription,
  *               utilisateur connecté)
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
+ * - CHAFIQ Oussama
+ * - ELJAATI Yahya
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.data;
 

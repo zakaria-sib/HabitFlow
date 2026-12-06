@@ -5,7 +5,7 @@
   Description : Options Menu de la Toolbar du tableau de bord : Ajouter,
                 Statistiques, Profil, À propos
   Responsable(s) :
-   - NOM Prénom
+   - CHAFIQ Oussama
 -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">

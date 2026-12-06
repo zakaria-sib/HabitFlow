@@ -4,7 +4,10 @@
   Fichier : item_spinner.xml
   Description : Élément sélectionné affiché dans un Spinner (ArrayAdapter)
   Responsable(s) :
-   - NOM Prénom
+   - SIBOUSSE Zakaria
+   - CHAFIQ Oussama
+   - ELJAATI Yahya
+   - LOUFRANI Youness
 -->
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

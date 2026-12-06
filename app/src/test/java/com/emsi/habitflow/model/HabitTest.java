@@ -4,7 +4,10 @@
  * Description : Tests unitaires (JVM) du calcul des séries, des jours prévus
  *               et des taux de réalisation d'une habitude
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
+ * - CHAFIQ Oussama
+ * - ELJAATI Yahya
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.model;
 

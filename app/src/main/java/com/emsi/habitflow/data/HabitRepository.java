@@ -4,7 +4,10 @@
  * Description : Source unique des habitudes (stockage en mémoire pour le TP1,
  *               à remplacer par une base de données au TP suivant)
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
+ * - CHAFIQ Oussama
+ * - ELJAATI Yahya
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.data;
 
