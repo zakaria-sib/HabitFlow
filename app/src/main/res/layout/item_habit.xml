@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : HabitFlow
+  Fichier : item_habit.xml
+  Description : Ligne de la ListView du tableau de bord : CheckBox « fait »,
+                icône de catégorie, nom, objectif, série et bouton « ⋮ »
+                (PopupMenu)
+  Responsable(s) :
+   - NOM Prénom
+-->
+<!-- La CheckBox et l'ImageButton sont focusable="false" : sinon ils captent
+     le focus et le clic sur la ligne (OnItemClickListener) ne fonctionne plus. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layout_item"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_card"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/item_min_height"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/space_xs"
+    android:paddingTop="@dimen/space_m"
+    android:paddingEnd="@dimen/space_xs"
+    android:paddingBottom="@dimen/space_m">
+
+    <CheckBox
+        android:id="@+id/check_done"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/cd_habit_done"
+        android:focusable="false"
+        android:focusableInTouchMode="false" />
+
+    <ImageView
+        android:id="@+id/image_category"
+        android:layout_width="@dimen/icon_circle"
+        android:layout_height="@dimen/icon_circle"
+        android:background="@drawable/bg_icon_circle"
+        android:contentDescription="@string/cd_category_icon"
+        android:padding="@dimen/space_m"
+        app:tint="@color/primary"
+        tools:src="@drawable/ic_cat_health" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_m"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/text_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.HabitFlow.Subtitle" />
+
+        <TextView
+            android:id="@+id/text_target"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.HabitFlow.Body" />
+
+        <TextView
+            android:id="@+id/text_details"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.HabitFlow.Caption" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/text_streak"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_s"
+        android:background="@drawable/bg_chip"
+        android:contentDescription="@string/cd_streak"
+        android:drawablePadding="@dimen/space_xs"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/space_s"
+        android:paddingTop="@dimen/space_xs"
+        android:paddingEnd="@dimen/space_m"
+        android:paddingBottom="@dimen/space_xs"
+        android:textColor="@color/accent_dark"
+        android:textSize="@dimen/text_body"
+        android:textStyle="bold"
+        app:drawableStartCompat="@drawable/ic_fire"
+        app:drawableTint="@color/accent" />
+
+    <ImageButton
+        android:id="@+id/button_more"
+        android:layout_width="@dimen/touch_target"
+        android:layout_height="@dimen/touch_target"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/cd_habit_more"
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:src="@drawable/ic_more_vert"
+        app:tint="@color/text_secondary" />
+</LinearLayout>
