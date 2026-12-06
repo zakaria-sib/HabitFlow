@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : HabitFlow
+  Fichier : activity_stats.xml
+  Description : Interface des statistiques : choix de la période (Spinner),
+                taux de réalisation global et tableau récapitulatif par
+                habitude (TableLayout)
+  Responsable(s) :
+   - NOM Prénom
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.StatsActivity">
+
+    <include layout="@layout/view_toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_l">
+
+            <TextView
+                android:id="@+id/text_owner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.HabitFlow.Title" />
+
+            <TextView
+                style="@style/HabitFlow.FormLabel"
+                android:layout_marginTop="@dimen/space_m"
+                android:text="@string/label_period" />
+
+            <Spinner
+                android:id="@+id/spinner_period"
+                style="@style/Widget.HabitFlow.Spinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <!-- Taux global -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_l"
+                android:background="@drawable/bg_header"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="@dimen/space_l">
+
+                <TextView
+                    android:id="@+id/text_global_rate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/text_display"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/stats_global_rate"
+                    android:textColor="@color/header_text_secondary"
+                    android:textSize="@dimen/text_body" />
+
+                <ProgressBar
+                    android:id="@+id/progress_global"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/progress_height"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:max="100"
+                    android:progressDrawable="@drawable/progress_bar_header" />
+
+                <TextView
+                    android:id="@+id/text_global_detail"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/text_body" />
+            </LinearLayout>
+
+            <!-- Indicateurs -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_l"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    style="@style/HabitFlow.Card"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="@dimen/space_s"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/text_habits_count"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/primary"
+                        android:textSize="@dimen/text_headline"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/stats_habits_count"
+                        android:textAppearance="@style/TextAppearance.HabitFlow.Caption" />
+                </LinearLayout>
+
+                <LinearLayout
+                    style="@style/HabitFlow.Card"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/space_s"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/text_best_streak"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawablePadding="@dimen/space_xs"
+                        android:gravity="center_vertical"
+                        android:textColor="@color/accent"
+                        android:textSize="@dimen/text_headline"
+                        android:textStyle="bold"
+                        app:drawableStartCompat="@drawable/ic_fire"
+                        app:drawableTint="@color/accent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/stats_best_current_streak"
+                        android:textAppearance="@style/TextAppearance.HabitFlow.Caption" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Tableau récapitulatif (TableLayout, lignes ajoutées en Java) -->
+            <LinearLayout
+                style="@style/HabitFlow.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_l"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/HabitFlow.SectionTitle"
+                    android:text="@string/stats_table_title" />
+
+                <TableLayout
+                    android:id="@+id/table_stats"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:shrinkColumns="0"
+                    android:stretchColumns="0">
+
+                    <TableRow
+                        android:id="@+id/row_stats_header"
+                        android:background="@drawable/bg_table_header">
+
+                        <TextView
+                            style="@style/HabitFlow.TableCell.Header"
+                            android:gravity="start|center_vertical"
+                            android:text="@string/stats_col_habit" />
+
+                        <TextView
+                            style="@style/HabitFlow.TableCell.Header"
+                            android:text="@string/stats_col_done" />
+
+                        <TextView
+                            style="@style/HabitFlow.TableCell.Header"
+                            android:text="@string/stats_col_planned" />
+
+                        <TextView
+                            style="@style/HabitFlow.TableCell.Header"
+                            android:text="@string/stats_col_rate" />
+                    </TableRow>
+                </TableLayout>
+
+                <TextView
+                    android:id="@+id/text_best_habit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:background="@drawable/bg_chip"
+                    android:padding="@dimen/space_s"
+                    android:textColor="@color/accent_dark"
+                    android:textSize="@dimen/text_body" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

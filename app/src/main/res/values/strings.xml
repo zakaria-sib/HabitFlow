@@ -167,4 +167,25 @@
     <string name="dialog_delete_message">« %1$s » et tout son historique seront définitivement supprimés.</string>
     <string name="toast_habit_deleted">« %1$s » supprimée</string>
     <string name="format_category_frequency">%1$s · %2$s</string>
+
+    <!-- F8 : Statistiques (StatsActivity) -->
+    <string name="title_stats">Statistiques</string>
+    <string name="format_stats_owner">Bilan de %1$s</string>
+    <string name="label_period">Période</string>
+    <string-array name="stats_periods">
+        <item>7 derniers jours (semaine)</item>
+        <item>30 derniers jours (mois)</item>
+    </string-array>
+    <string name="stats_global_rate">Taux de réalisation global</string>
+    <string name="format_stats_global_detail">%1$d réalisation(s) sur %2$d prévue(s)</string>
+    <string name="stats_habits_count">Habitudes suivies</string>
+    <string name="stats_best_current_streak">Plus longue série en cours</string>
+    <string name="format_days_count">%1$d j</string>
+    <string name="stats_table_title">Récapitulatif par habitude</string>
+    <string name="stats_col_habit">Habitude</string>
+    <string name="stats_col_done">Fait</string>
+    <string name="stats_col_planned">Prévu</string>
+    <string name="stats_col_rate">Taux</string>
+    <string name="stats_empty">Aucune habitude à analyser pour le moment.</string>
+    <string name="format_stats_best_habit">Habitude la plus régulière : %1$s (%2$d %%)</string>
 </resources>
