@@ -63,7 +63,6 @@
 
                 <TextView
                     style="@style/HabitFlow.FormLabel"
-                    android:labelFor="@id/edit_habit_name"
                     android:text="@string/label_habit_name" />
 
                 <EditText
@@ -119,7 +118,6 @@
                         <TextView
                             style="@style/HabitFlow.FormLabel"
                             android:layout_marginTop="0dp"
-                            android:labelFor="@id/edit_target"
                             android:text="@string/label_target" />
 
                         <EditText
@@ -169,7 +167,6 @@
 
                 <TextView
                     style="@style/HabitFlow.FormLabel"
-                    android:labelFor="@id/edit_streak_goal"
                     android:text="@string/label_streak_goal" />
 
                 <EditText
@@ -272,7 +269,7 @@
                     style="@style/Widget.HabitFlow.Button.Field"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:drawableStart="@drawable/ic_calendar" />
+                    app:drawableStartCompat="@drawable/ic_calendar" />
             </LinearLayout>
 
             <!-- ===== Carte 4 : rappel (F6) ===== -->
@@ -306,7 +303,7 @@
                     style="@style/Widget.HabitFlow.Button.Field"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:drawableStart="@drawable/ic_alarm" />
+                    app:drawableStartCompat="@drawable/ic_alarm" />
 
                 <TextView
                     android:layout_width="match_parent"

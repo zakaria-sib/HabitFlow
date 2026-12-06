@@ -67,10 +67,6 @@
         <item name="android:textColor">@color/white</item>
     </style>
 
-    <style name="Widget.HabitFlow.Button.Accent">
-        <item name="android:background">@drawable/bg_button_accent</item>
-        <item name="android:textColor">@color/white</item>
-    </style>
 
     <style name="Widget.HabitFlow.Button.Outline">
         <item name="android:background">@drawable/bg_button_outline</item>

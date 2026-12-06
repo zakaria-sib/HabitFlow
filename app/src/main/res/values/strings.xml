@@ -7,7 +7,7 @@
   Responsable(s) :
    - NOM Prénom
 -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
     <string name="app_name">HabitFlow</string>
 
     <!-- Formats (non traduisibles) -->
@@ -149,7 +149,6 @@
     <string name="detail_current_streak">Série actuelle</string>
     <string name="detail_best_streak">Meilleure série</string>
     <string name="detail_streak_goal">Série visée</string>
-    <string name="unit_days">jours</string>
     <string name="detail_progress_title">Progression vers la série visée</string>
     <string name="format_streak_progress">%1$d / %2$d jours consécutifs (%3$d %%)</string>
     <string name="detail_done_today">Réalisée aujourd\'hui</string>
@@ -225,5 +224,5 @@
     <string name="toast_habit_updated">« %1$s » modifiée (%2$s, objectif %3$d)</string>
     <string name="toast_reminder_suffix">rappel à %1$s</string>
     <string name="dialog_about_title">À propos de HabitFlow</string>
-    <string name="dialog_about_message">HabitFlow vous aide à définir des objectifs, suivre vos habitudes quotidiennes et visualiser vos progrès.\n\nVersion 1.0 — TP1 Interfaces graphiques\nDéveloppement Mobile — EMSI Marrakech, 4IIR, 2026-2027\nEncadrante : Prof. OUSSAHI Salma</string>
+    <string name="dialog_about_message">HabitFlow vous aide à définir des objectifs, suivre vos habitudes quotidiennes et visualiser vos progrès.\n\nVersion 1.0 — TP1 Interfaces graphiques\nDéveloppement Mobile — EMSI Marrakech, 4IIR, 2026–2027\nEncadrante : Prof. OUSSAHI Salma</string>
 </resources>

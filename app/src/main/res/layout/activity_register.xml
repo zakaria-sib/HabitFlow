@@ -8,6 +8,7 @@
    - NOM Prénom
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/root"
     android:layout_width="match_parent"
@@ -54,7 +55,6 @@
                 <TextView
                     style="@style/HabitFlow.FormLabel"
                     android:layout_marginTop="0dp"
-                    android:labelFor="@id/edit_name"
                     android:text="@string/label_name" />
 
                 <EditText
@@ -63,14 +63,13 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:autofillHints="name"
-                    android:drawableStart="@drawable/ic_person"
+                    app:drawableStartCompat="@drawable/ic_person"
                     android:hint="@string/hint_name"
                     android:importantForAutofill="yes"
                     android:inputType="textPersonName|textCapWords" />
 
                 <TextView
                     style="@style/HabitFlow.FormLabel"
-                    android:labelFor="@id/edit_email"
                     android:text="@string/label_email" />
 
                 <EditText
@@ -79,13 +78,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:autofillHints="emailAddress"
-                    android:drawableStart="@drawable/ic_email"
+                    app:drawableStartCompat="@drawable/ic_email"
                     android:hint="@string/hint_email"
                     android:inputType="textEmailAddress" />
 
                 <TextView
                     style="@style/HabitFlow.FormLabel"
-                    android:labelFor="@id/edit_password"
                     android:text="@string/label_password" />
 
                 <EditText
@@ -94,13 +92,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:autofillHints="newPassword"
-                    android:drawableStart="@drawable/ic_lock"
+                    app:drawableStartCompat="@drawable/ic_lock"
                     android:hint="@string/hint_password"
                     android:inputType="textPassword" />
 
                 <TextView
                     style="@style/HabitFlow.FormLabel"
-                    android:labelFor="@id/edit_password_confirm"
                     android:text="@string/label_password_confirm" />
 
                 <EditText
@@ -109,7 +106,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:autofillHints="newPassword"
-                    android:drawableStart="@drawable/ic_lock"
+                    app:drawableStartCompat="@drawable/ic_lock"
                     android:hint="@string/hint_password_confirm"
                     android:imeOptions="actionDone"
                     android:inputType="textPassword" />

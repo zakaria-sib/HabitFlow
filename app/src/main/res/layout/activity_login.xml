@@ -94,7 +94,6 @@
 
             <TextView
                 style="@style/HabitFlow.FormLabel"
-                android:labelFor="@id/edit_email"
                 android:text="@string/label_email" />
 
             <EditText
@@ -103,13 +102,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:autofillHints="emailAddress"
-                android:drawableStart="@drawable/ic_email"
+                app:drawableStartCompat="@drawable/ic_email"
                 android:hint="@string/hint_email"
                 android:inputType="textEmailAddress" />
 
             <TextView
                 style="@style/HabitFlow.FormLabel"
-                android:labelFor="@id/edit_password"
                 android:text="@string/label_password" />
 
             <EditText
@@ -118,7 +116,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:autofillHints="password"
-                android:drawableStart="@drawable/ic_lock"
+                app:drawableStartCompat="@drawable/ic_lock"
                 android:hint="@string/hint_password"
                 android:imeOptions="actionDone"
                 android:inputType="textPassword" />
