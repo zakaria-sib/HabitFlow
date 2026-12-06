@@ -2,7 +2,8 @@
  * Projet : HabitFlow
  * Fichier : AddHabitActivity.java
  * Description : Formulaire d'ajout et de modification d'une habitude
- *               (F4 habitude, F5 objectifs, F6 rappel) ; activité choisie pour
+ *               (F4 habitude, F5 objectifs, F6 rappel) enregistrée dans SQLite
+ *               (ajouterHabitude / modifierHabitude) ; activité choisie pour
  *               l'étude du cycle de vie et de la rotation de l'écran
  * Responsable(s) :
  * - NOM Prénom
@@ -34,7 +35,6 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.SwitchCompat;
 
 import com.emsi.habitflow.R;
-import com.emsi.habitflow.data.HabitRepository;
 import com.emsi.habitflow.data.DatabaseHelper;
 import com.emsi.habitflow.data.SessionManager;
 import com.emsi.habitflow.model.Habit;
@@ -50,8 +50,9 @@ import java.util.Calendar;
  * Le même écran sert à l'ajout (Extras.MODE_ADD) et à la modification
  * (Extras.MODE_EDIT + Extras.HABIT_ID).
  * <p>
- * Au clic sur « Enregistrer », l'habitude est enregistrée dans le dépôt et un
- * résumé (nom, catégorie, objectif, heure du rappel) est renvoyé à l'appelant
+ * En modification, l'habitude est chargée depuis la base par son identifiant.
+ * Au clic sur « Enregistrer », elle est enregistrée dans la base (INSERT ou
+ * UPDATE) ; si l'écriture réussit, un résumé (nom, catégorie, objectif, heure du rappel) est renvoyé à l'appelant
  * avec setResult(), puis l'activité se termine (finish()).
  * <p>
  * Cycle de vie : toutes les méthodes sont tracées avec le tag
@@ -89,8 +90,10 @@ public class AddHabitActivity extends BaseActivity {
     private int reminderHour;
     private int reminderMinute;
 
+    private DatabaseHelper db;
+    private long userId;
     private boolean editMode;
-    /** Copie de l'habitude modifiée (null en mode ajout). */
+    /** Habitude lue dans la base (null en mode ajout). */
     private Habit editedHabit;
 
     // ---------------------------------------------------------------------
@@ -108,14 +111,17 @@ public class AddHabitActivity extends BaseActivity {
         String mode = getIntent().getStringExtra(Extras.MODE);
         long habitId = getIntent().getLongExtra(Extras.HABIT_ID, -1);
         editMode = Extras.MODE_EDIT.equals(mode);
+        db = DatabaseHelper.getInstance(this);
+        userId = SessionManager.getUtilisateurId(this);
         if (editMode) {
-            Habit original = HabitRepository.getInstance().getById(habitId);
-            if (original == null) {
+            // Lecture par identifiant (SELECT ... WHERE id = ? AND utilisateur_id = ?)
+            // TODO multithreading : exécuter hors du thread UI
+            editedHabit = db.trouverHabitude(habitId, userId);
+            if (editedHabit == null) {
                 Toast.makeText(this, R.string.error_habit_not_found, Toast.LENGTH_SHORT).show();
                 finish();
                 return;
             }
-            editedHabit = original.copy();
         }
 
         setupToolbar(editMode ? R.string.title_edit_habit : R.string.title_add_habit, true);
@@ -316,7 +322,7 @@ public class AddHabitActivity extends BaseActivity {
     private void fillDefaults() {
         startDate = DateUtils.todayAtMidnight();
         // TODO multithreading : exécuter hors du thread UI
-        User user = DatabaseHelper.getInstance(this).trouverUtilisateurParId(SessionManager.getUtilisateurId(this));
+        User user = db.trouverUtilisateurParId(userId);
         reminderHour = user != null ? user.getDefaultReminderHour() : 8;
         reminderMinute = user != null ? user.getDefaultReminderMinute() : 0;
         for (CheckBox check : dayChecks) {
@@ -486,11 +492,21 @@ public class AddHabitActivity extends BaseActivity {
         habit.setReminderHour(reminderHour);
         habit.setReminderMinute(reminderMinute);
 
-        HabitRepository repository = HabitRepository.getInstance();
+        // Écriture en base : la valeur de retour indique le succès ou l'échec
+        // TODO multithreading : exécuter hors du thread UI
         if (editMode) {
-            repository.update(habit);
+            int rows = db.modifierHabitude(userId, habit); // UPDATE : nombre de lignes modifiées
+            if (rows <= 0) {
+                Toast.makeText(this, R.string.error_db_write, Toast.LENGTH_LONG).show();
+                return;
+            }
         } else {
-            repository.add(habit);
+            long id = db.ajouterHabitude(userId, habit); // INSERT : nouvel id, ou -1
+            if (id == -1) {
+                Toast.makeText(this, R.string.error_db_write, Toast.LENGTH_LONG).show();
+                return;
+            }
+            habit.setId(id);
         }
 
         // Résultat renvoyé à MainActivity : nom, catégorie, objectif, heure du rappel
