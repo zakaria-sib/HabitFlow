@@ -1,3 +1,10 @@
+/*
+ * Projet : HabitFlow
+ * Fichier : ExampleInstrumentedTest.java
+ * Description : Test instrumenté d'exemple (vérifie le nom du package sur un appareil)
+ * Responsable(s) :
+ * - NOM Prénom
+ */
 package com.emsi.habitflow;
 
 import android.content.Context;

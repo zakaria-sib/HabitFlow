@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : HabitFlow
+  Fichier : bg_spinner.xml
+  Description : Fond des Spinner : shape arrondie de champ + flèche déroulante à droite (layer-list)
+  Responsable(s) :
+   - NOM Prénom
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/surface" />
+            <stroke android:width="@dimen/stroke_default" android:color="@color/divider" />
+            <corners android:radius="@dimen/radius_input" />
+        </shape>
+    </item>
+    <item
+        android:width="@dimen/icon_size"
+        android:height="@dimen/icon_size"
+        android:end="@dimen/space_s"
+        android:drawable="@drawable/ic_arrow_drop_down"
+        android:gravity="end|center_vertical" />
+</layer-list>
