@@ -6,7 +6,7 @@
                 taux de réalisation global et tableau récapitulatif par
                 habitude (TableLayout)
   Responsable(s) :
-   - NOM Prénom
+   - LOUFRANI Youness
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

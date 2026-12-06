@@ -4,7 +4,10 @@
  * Description : Tests unitaires (JVM) du dépôt d'habitudes en mémoire et des
  *               données fictives
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
+ * - CHAFIQ Oussama
+ * - ELJAATI Yahya
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.data;
 

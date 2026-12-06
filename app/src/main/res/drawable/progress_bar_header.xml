@@ -4,7 +4,10 @@
   Fichier : progress_bar_header.xml
   Description : Barre de progression sur fond vert : piste blanche translucide et progression orange
   Responsable(s) :
-   - NOM Prénom
+   - SIBOUSSE Zakaria
+   - CHAFIQ Oussama
+   - ELJAATI Yahya
+   - LOUFRANI Youness
 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@android:id/background">

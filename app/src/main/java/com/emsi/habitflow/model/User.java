@@ -4,7 +4,10 @@
  * Description : Modèle d'un compte utilisateur (identité, objectif principal,
  *               heure de rappel par défaut)
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
+ * - CHAFIQ Oussama
+ * - ELJAATI Yahya
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.model;
 

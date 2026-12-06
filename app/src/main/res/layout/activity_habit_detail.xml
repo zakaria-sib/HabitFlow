@@ -6,7 +6,7 @@
                 et meilleure, barre de progression, historique des 7 derniers
                 jours (TableLayout), boutons Modifier / Supprimer
   Responsable(s) :
-   - NOM Prénom
+   - ELJAATI Yahya
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

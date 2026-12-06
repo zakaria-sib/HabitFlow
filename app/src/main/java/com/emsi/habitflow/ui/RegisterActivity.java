@@ -4,7 +4,7 @@
  * Description : Interface d'inscription (F2) : création d'un compte et choix
  *               de l'objectif principal ; renvoie l'e-mail saisi au Login
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
  */
 package com.emsi.habitflow.ui;
 

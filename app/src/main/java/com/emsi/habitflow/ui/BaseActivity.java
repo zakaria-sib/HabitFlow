@@ -4,7 +4,7 @@
  * Description : Activité de base commune : affichage bord à bord, Toolbar
  *               avec titre et flèche de retour, gestion des marges système
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
  */
 package com.emsi.habitflow.ui;
 

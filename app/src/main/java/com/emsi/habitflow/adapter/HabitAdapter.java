@@ -5,7 +5,7 @@
  *               ligne item_habit.xml (CheckBox « fait », icône, objectif,
  *               série, bouton « ⋮ »)
  * Responsable(s) :
- * - NOM Prénom
+ * - CHAFIQ Oussama
  */
 package com.emsi.habitflow.adapter;
 

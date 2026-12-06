@@ -5,7 +5,7 @@
   Description : Interface graphique de connexion (ConstraintLayout) : logo,
                 e-mail, mot de passe, bouton de connexion et lien d'inscription
   Responsable(s) :
-   - NOM Prénom
+   - SIBOUSSE Zakaria
 -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

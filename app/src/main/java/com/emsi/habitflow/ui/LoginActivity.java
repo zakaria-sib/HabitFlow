@@ -4,7 +4,7 @@
  * Description : Interface de connexion (F1), activité de lancement :
  *               vérification des champs puis accès au tableau de bord
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
  */
 package com.emsi.habitflow.ui;
 

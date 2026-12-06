@@ -3,7 +3,7 @@
  * Fichier : Extras.java
  * Description : Constantes des clés d'extras échangées entre activités (Intent)
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
  */
 package com.emsi.habitflow.util;
 

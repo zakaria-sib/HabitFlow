@@ -5,7 +5,7 @@
   Description : Interface graphique d'inscription : nom, e-mail, mot de passe,
                 confirmation et choix de l'objectif principal (RadioButton)
   Responsable(s) :
-   - NOM Prénom
+   - SIBOUSSE Zakaria
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

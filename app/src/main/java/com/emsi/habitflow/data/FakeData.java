@@ -4,7 +4,10 @@
  * Description : Données fictives du TP1 (habitudes et compte de démo)
  *               initialisées dans des tableaux Java
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
+ * - CHAFIQ Oussama
+ * - ELJAATI Yahya
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.data;
 

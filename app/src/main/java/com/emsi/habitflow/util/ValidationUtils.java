@@ -3,7 +3,10 @@
  * Fichier : ValidationUtils.java
  * Description : Règles de validation des saisies (e-mail, mot de passe, nombres)
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
+ * - CHAFIQ Oussama
+ * - ELJAATI Yahya
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.util;
 

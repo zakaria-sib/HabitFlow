@@ -4,7 +4,10 @@
  * Description : Fonctions utilitaires de manipulation et de formatage des dates
  *               et heures (format français)
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
+ * - CHAFIQ Oussama
+ * - ELJAATI Yahya
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.util;
 

@@ -5,7 +5,7 @@
  *               liste des habitudes (ListView + ArrayAdapter), la progression,
  *               l'Options Menu et le PopupMenu de chaque habitude
  * Responsable(s) :
- * - NOM Prénom
+ * - CHAFIQ Oussama
  */
 package com.emsi.habitflow.ui;
 

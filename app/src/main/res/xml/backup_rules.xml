@@ -4,7 +4,10 @@
   Fichier : backup_rules.xml
   Description : Règles de sauvegarde automatique Android (API 23 à 30) : rien de spécifique au TP1
   Responsable(s) :
-   - NOM Prénom
+   - SIBOUSSE Zakaria
+   - CHAFIQ Oussama
+   - ELJAATI Yahya
+   - LOUFRANI Youness
 -->
 <full-backup-content>
     <!-- Exemple : <include domain="sharedpref" path="." /> (à configurer avec la base de données) -->

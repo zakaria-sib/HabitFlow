@@ -4,7 +4,10 @@
   Fichier : data_extraction_rules.xml
   Description : Règles de sauvegarde cloud et de transfert d'appareil (API 31+) : rien de spécifique au TP1
   Responsable(s) :
-   - NOM Prénom
+   - SIBOUSSE Zakaria
+   - CHAFIQ Oussama
+   - ELJAATI Yahya
+   - LOUFRANI Youness
 -->
 <data-extraction-rules>
     <cloud-backup>

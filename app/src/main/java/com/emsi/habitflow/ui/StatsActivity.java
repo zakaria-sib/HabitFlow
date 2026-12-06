@@ -5,7 +5,7 @@
  *               sur la période choisie (Spinner semaine / mois), tableau
  *               récapitulatif construit dans un TableLayout
  * Responsable(s) :
- * - NOM Prénom
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.ui;
 

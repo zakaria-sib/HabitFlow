@@ -4,7 +4,10 @@
   Fichier : bg_table_header.xml
   Description : Shape de l'en-tête des tableaux (TableLayout) : vert pâle à coins supérieurs arrondis
   Responsable(s) :
-   - NOM Prénom
+   - SIBOUSSE Zakaria
+   - CHAFIQ Oussama
+   - ELJAATI Yahya
+   - LOUFRANI Youness
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
