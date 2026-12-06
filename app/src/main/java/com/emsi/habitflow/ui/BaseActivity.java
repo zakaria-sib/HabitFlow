@@ -48,6 +48,11 @@ public abstract class BaseActivity extends AppCompatActivity {
      * @param showBack affiche la flèche de retour
      */
     protected void setupToolbar(@StringRes int title, boolean showBack) {
+        setupToolbar(getString(title), showBack);
+    }
+
+    /** Variante avec un titre dynamique (ex. nom de l'habitude reçu en extra). */
+    protected void setupToolbar(CharSequence title, boolean showBack) {
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         ActionBar actionBar = getSupportActionBar();

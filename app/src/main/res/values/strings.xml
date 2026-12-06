@@ -144,4 +144,27 @@
     <string name="dialog_discard_message">Les informations saisies ne seront pas enregistrées.</string>
     <string name="dialog_discard_confirm">Abandonner</string>
     <string name="dialog_discard_keep">Continuer</string>
+
+    <!-- F7 : Détail et suivi de progression (HabitDetailActivity) -->
+    <string name="detail_current_streak">Série actuelle</string>
+    <string name="detail_best_streak">Meilleure série</string>
+    <string name="detail_streak_goal">Série visée</string>
+    <string name="unit_days">jours</string>
+    <string name="detail_progress_title">Progression vers la série visée</string>
+    <string name="format_streak_progress">%1$d / %2$d jours consécutifs (%3$d %%)</string>
+    <string name="detail_done_today">Réalisée aujourd\'hui</string>
+    <string name="detail_history_title">Historique des 7 derniers jours</string>
+    <string name="format_week_summary">%1$d jour(s) réalisé(s) sur %2$d prévu(s) — %3$d %%</string>
+    <string name="detail_today_short">Auj.</string>
+    <string name="legend_done">Fait</string>
+    <string name="legend_missed">Manqué</string>
+    <string name="legend_off">Non prévu</string>
+    <string name="format_started_on">Depuis le %1$s</string>
+    <string name="cd_day_done">%1$s : réalisé</string>
+    <string name="cd_day_missed">%1$s : manqué</string>
+    <string name="cd_day_off">%1$s : non prévu</string>
+    <string name="dialog_delete_title">Supprimer l\'habitude ?</string>
+    <string name="dialog_delete_message">« %1$s » et tout son historique seront définitivement supprimés.</string>
+    <string name="toast_habit_deleted">« %1$s » supprimée</string>
+    <string name="format_category_frequency">%1$s · %2$s</string>
 </resources>
