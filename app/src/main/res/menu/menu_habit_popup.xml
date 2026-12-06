@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : HabitFlow
+  Fichier : menu_habit_popup.xml
+  Description : PopupMenu d'une ligne de la liste des habitudes : Marquer fait,
+                Modifier, Supprimer
+  Responsable(s) :
+   - NOM Prénom
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/popup_mark_done"
+        android:title="@string/action_mark_done" />
+
+    <item
+        android:id="@+id/popup_edit"
+        android:title="@string/action_edit" />
+
+    <item
+        android:id="@+id/popup_delete"
+        android:title="@string/action_delete" />
+</menu>

@@ -202,4 +202,28 @@
     <string name="action_logout">Se déconnecter</string>
     <string name="dialog_logout_title">Se déconnecter ?</string>
     <string name="dialog_logout_message">Vous devrez saisir à nouveau votre e-mail et votre mot de passe.</string>
+
+    <!-- F3 : Tableau de bord du jour (MainActivity) -->
+    <string name="title_main">Aujourd\'hui</string>
+    <string name="format_greeting">Bonjour, %1$s</string>
+    <string name="format_day_progress">%1$d / %2$d habitudes réalisées</string>
+    <string name="day_progress_perfect">Journée parfaite, bravo !</string>
+    <string name="day_progress_encourage">Continuez, chaque petit pas compte.</string>
+    <string name="main_empty">Aucune habitude pour le moment.\nAppuyez sur « + » pour en créer une.</string>
+    <string name="cd_add_habit">Ajouter une habitude</string>
+    <string name="cd_habit_more">Plus d\'actions pour cette habitude</string>
+    <string name="cd_habit_done">Marquer comme réalisée aujourd\'hui</string>
+    <string name="cd_streak">Série actuelle en jours</string>
+    <string name="habit_not_today">Pas prévue aujourd\'hui</string>
+    <string name="action_add">Ajouter</string>
+    <string name="action_stats">Statistiques</string>
+    <string name="action_profile">Profil</string>
+    <string name="action_about">À propos</string>
+    <string name="action_mark_done">Marquer comme fait</string>
+    <string name="action_mark_undone">Marquer comme non fait</string>
+    <string name="toast_habit_added">« %1$s » ajoutée (%2$s, objectif %3$d)</string>
+    <string name="toast_habit_updated">« %1$s » modifiée (%2$s, objectif %3$d)</string>
+    <string name="toast_reminder_suffix">rappel à %1$s</string>
+    <string name="dialog_about_title">À propos de HabitFlow</string>
+    <string name="dialog_about_message">HabitFlow vous aide à définir des objectifs, suivre vos habitudes quotidiennes et visualiser vos progrès.\n\nVersion 1.0 — TP1 Interfaces graphiques\nDéveloppement Mobile — EMSI Marrakech, 4IIR, 2026-2027\nEncadrante : Prof. OUSSAHI Salma</string>
 </resources>
