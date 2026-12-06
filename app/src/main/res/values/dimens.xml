@@ -28,6 +28,7 @@
     <dimen name="stroke_button">1.5dp</dimen>
 
     <!-- Tailles de composants -->
+    <dimen name="touch_target">48dp</dimen>
     <dimen name="button_height">52dp</dimen>
     <dimen name="input_height">52dp</dimen>
     <dimen name="icon_size">24dp</dimen>

@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : HabitFlow
+  Fichier : activity_register.xml
+  Description : Interface graphique d'inscription : nom, e-mail, mot de passe,
+                confirmation et choix de l'objectif principal (RadioButton)
+  Responsable(s) :
+   - NOM Prénom
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.RegisterActivity">
+
+    <include layout="@layout/view_toolbar" />
+
+    <!-- ScrollView : le formulaire reste utilisable en paysage et avec le clavier -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_l">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/register_headline"
+                android:textAppearance="@style/TextAppearance.HabitFlow.Headline" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:layout_marginBottom="@dimen/space_l"
+                android:text="@string/register_subtitle"
+                android:textAppearance="@style/TextAppearance.HabitFlow.Body" />
+
+            <!-- Carte : identité -->
+            <LinearLayout
+                style="@style/HabitFlow.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/HabitFlow.FormLabel"
+                    android:layout_marginTop="0dp"
+                    android:labelFor="@id/edit_name"
+                    android:text="@string/label_name" />
+
+                <EditText
+                    android:id="@+id/edit_name"
+                    style="@style/Widget.HabitFlow.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="name"
+                    android:drawableStart="@drawable/ic_person"
+                    android:hint="@string/hint_name"
+                    android:importantForAutofill="yes"
+                    android:inputType="textPersonName|textCapWords" />
+
+                <TextView
+                    style="@style/HabitFlow.FormLabel"
+                    android:labelFor="@id/edit_email"
+                    android:text="@string/label_email" />
+
+                <EditText
+                    android:id="@+id/edit_email"
+                    style="@style/Widget.HabitFlow.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="emailAddress"
+                    android:drawableStart="@drawable/ic_email"
+                    android:hint="@string/hint_email"
+                    android:inputType="textEmailAddress" />
+
+                <TextView
+                    style="@style/HabitFlow.FormLabel"
+                    android:labelFor="@id/edit_password"
+                    android:text="@string/label_password" />
+
+                <EditText
+                    android:id="@+id/edit_password"
+                    style="@style/Widget.HabitFlow.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="newPassword"
+                    android:drawableStart="@drawable/ic_lock"
+                    android:hint="@string/hint_password"
+                    android:inputType="textPassword" />
+
+                <TextView
+                    style="@style/HabitFlow.FormLabel"
+                    android:labelFor="@id/edit_password_confirm"
+                    android:text="@string/label_password_confirm" />
+
+                <EditText
+                    android:id="@+id/edit_password_confirm"
+                    style="@style/Widget.HabitFlow.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="newPassword"
+                    android:drawableStart="@drawable/ic_lock"
+                    android:hint="@string/hint_password_confirm"
+                    android:imeOptions="actionDone"
+                    android:inputType="textPassword" />
+            </LinearLayout>
+
+            <!-- Carte : objectif principal (RadioGroup + RadioButton) -->
+            <LinearLayout
+                style="@style/HabitFlow.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_l"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/HabitFlow.SectionTitle"
+                    android:text="@string/label_main_goal" />
+
+                <RadioGroup
+                    android:id="@+id/radio_group_goal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/radio_goal_health"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/goal_health" />
+
+                    <RadioButton
+                        android:id="@+id/radio_goal_productivity"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1.3"
+                        android:text="@string/goal_productivity" />
+
+                    <RadioButton
+                        android:id="@+id/radio_goal_wellbeing"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1.1"
+                        android:text="@string/goal_wellbeing" />
+                </RadioGroup>
+
+                <TextView
+                    android:id="@+id/text_goal_description"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:text="@string/goal_hint_none"
+                    android:textAppearance="@style/TextAppearance.HabitFlow.Body" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/button_register"
+                style="@style/Widget.HabitFlow.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                android:text="@string/action_register" />
+
+            <TextView
+                android:id="@+id/link_login"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/link_have_account"
+                android:textColor="@color/primary"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
