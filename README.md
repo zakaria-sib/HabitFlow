@@ -178,6 +178,11 @@ Autres commandes utiles :
 .\gradlew.bat lintDebug           # analyse lint (rapport : app\build\reports\lint-results-debug.html)
 ```
 
-## Responsable(s)
+## Équipe
 
-- NOM Prénom
+| Membre | Partie réalisée |
+|---|---|
+| SIBOUSSE Zakaria | Connexion, inscription, navigation commune (BaseActivity, Toolbar, Extras, manifeste) |
+| CHAFIQ Oussama | Tableau de bord : MainActivity, HabitAdapter, liste, menus |
+| ELJAATI Yahya | Formulaire d'habitude (cycle de vie, rotation) et écran de détail |
+| LOUFRANI Youness | Statistiques et profil |
