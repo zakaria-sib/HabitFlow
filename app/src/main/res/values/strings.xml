@@ -237,5 +237,5 @@
     <string name="toast_habit_updated">« %1$s » modifiée (%2$s, objectif %3$d)</string>
     <string name="toast_reminder_suffix">rappel à %1$s</string>
     <string name="dialog_about_title">À propos de HabitFlow</string>
-    <string name="dialog_about_message">HabitFlow vous aide à définir des objectifs, suivre vos habitudes quotidiennes et visualiser vos progrès.\n\nVersion 1.0 — TP1 Interfaces graphiques\nDéveloppement Mobile — EMSI Marrakech, 4IIR, 2026–2027\nEncadrante : Prof. OUSSAHI Salma</string>
+    <string name="dialog_about_message">HabitFlow vous aide à définir des objectifs, suivre vos habitudes quotidiennes et visualiser vos progrès.\n\nVersion 1.0 — TP1 Interfaces graphiques, chapitre 3 Persistance des données (SQLite)\nDéveloppement Mobile — EMSI Marrakech, 4IIR, 2026–2027\nEncadrante : Prof. OUSSAHI Salma</string>
 </resources>
