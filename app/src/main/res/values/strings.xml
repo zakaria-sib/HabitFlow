@@ -93,4 +93,13 @@
     <string name="error_password_mismatch">Les mots de passe ne correspondent pas</string>
     <string name="error_goal_required">Choisissez un objectif principal</string>
     <string name="toast_account_created">Compte créé ! Connectez-vous avec %1$s</string>
+
+    <!-- F1 : Authentification (LoginActivity) -->
+    <string name="login_tagline">Vos habitudes, votre rythme.</string>
+    <string name="login_title">Connexion</string>
+    <string name="login_subtitle">Heureux de vous revoir !</string>
+    <string name="action_login">Se connecter</string>
+    <string name="link_create_account">Pas encore de compte ? <b>Créer un compte</b></string>
+    <string name="login_demo_hint">Compte de démo : demo@emsi.ma / 123456</string>
+    <string name="error_login_failed">E-mail ou mot de passe incorrect</string>
 </resources>
