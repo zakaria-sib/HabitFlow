@@ -45,6 +45,10 @@
             android:name=".ui.AddHabitActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.HabitDetailActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
