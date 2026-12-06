@@ -215,12 +215,17 @@
     <string name="format_day_progress">%1$d / %2$d habitudes réalisées</string>
     <string name="day_progress_perfect">Journée parfaite, bravo !</string>
     <string name="day_progress_encourage">Continuez, chaque petit pas compte.</string>
+    <string name="filter_all_categories">Toutes les catégories</string>
+    <string name="main_empty_filter">Aucune habitude dans cette catégorie.</string>
     <string name="main_empty">Aucune habitude pour le moment.\nAppuyez sur « + » pour en créer une.</string>
     <string name="cd_add_habit">Ajouter une habitude</string>
     <string name="cd_habit_more">Plus d\'actions pour cette habitude</string>
     <string name="cd_habit_done">Marquer comme réalisée aujourd\'hui</string>
     <string name="cd_streak">Série actuelle en jours</string>
     <string name="habit_not_today">Pas prévue aujourd\'hui</string>
+    <string name="toast_marked_done">« %1$s » marquée comme faite aujourd\'hui</string>
+    <string name="toast_marked_undone">« %1$s » n\'est plus marquée comme faite</string>
+    <string name="error_delete_failed">Suppression impossible : habitude introuvable</string>
     <string name="action_add">Ajouter</string>
     <string name="action_stats">Statistiques</string>
     <string name="action_profile">Profil</string>

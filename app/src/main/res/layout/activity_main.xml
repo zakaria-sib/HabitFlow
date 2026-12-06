@@ -3,8 +3,9 @@
   Projet : HabitFlow
   Fichier : activity_main.xml
   Description : Interface graphique d'accueil (tableau de bord du jour) :
-                salutation, progression du jour, liste des habitudes
-                (ListView) et bouton flottant « + » superposé (FrameLayout)
+                salutation, progression du jour, filtre par catégorie
+                (Spinner), liste des habitudes (ListView) et bouton flottant
+                « + » superposé (FrameLayout)
   Responsable(s) :
    - NOM Prénom
 -->
@@ -85,6 +86,32 @@
             android:layout_marginTop="@dimen/space_s"
             android:textColor="@color/header_text_secondary"
             android:textSize="@dimen/text_caption" />
+    </LinearLayout>
+
+    <!-- Filtre par catégorie : relance un SELECT ... WHERE categorie = ? -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_l"
+        android:layout_marginEnd="@dimen/space_l"
+        android:layout_marginBottom="@dimen/space_s"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_m"
+            android:labelFor="@id/spinner_filter"
+            android:text="@string/label_category"
+            android:textAppearance="@style/TextAppearance.HabitFlow.Body" />
+
+        <Spinner
+            android:id="@+id/spinner_filter"
+            style="@style/Widget.HabitFlow.Spinner"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
     </LinearLayout>
 
     <!-- FrameLayout : la liste et le bouton flottant sont superposés -->
