@@ -59,4 +59,38 @@
     <string name="format_target">%1$d %2$s par jour</string>
     <string name="format_reminder">Rappel à %1$s</string>
     <string name="reminder_none">Aucun rappel</string>
+
+    <!-- F2 : Inscription (RegisterActivity) -->
+    <string name="title_register">Créer un compte</string>
+    <string name="register_headline">Rejoignez HabitFlow</string>
+    <string name="register_subtitle">Construisez de bonnes habitudes, un jour après l\'autre.</string>
+    <string name="label_name">Nom complet</string>
+    <string name="hint_name">Ex. Salma Alami</string>
+    <string name="label_email">E-mail</string>
+    <string name="hint_email">exemple@emsi.ma</string>
+    <string name="label_password">Mot de passe</string>
+    <string name="hint_password">6 caractères minimum</string>
+    <string name="label_password_confirm">Confirmation du mot de passe</string>
+    <string name="hint_password_confirm">Retapez le mot de passe</string>
+    <string name="label_main_goal">Objectif principal</string>
+    <string name="goal_health">Santé</string>
+    <string name="goal_productivity">Productivité</string>
+    <string name="goal_wellbeing">Bien-être</string>
+    <string name="goal_hint_none">Choisissez l\'objectif qui vous motive le plus.</string>
+    <string-array name="goal_descriptions">
+        <item>Hydratation, sommeil, activité physique : prenez soin de votre corps.</item>
+        <item>Révisions, lecture, organisation : avancez sur vos projets chaque jour.</item>
+        <item>Méditation, pauses, gratitude : retrouvez calme et équilibre.</item>
+    </string-array>
+    <string name="action_register">S\'inscrire</string>
+    <string name="link_have_account">Déjà un compte ? Se connecter</string>
+    <string name="error_name_required">Le nom est obligatoire</string>
+    <string name="error_email_required">L\'e-mail est obligatoire</string>
+    <string name="error_email_invalid">Adresse e-mail invalide</string>
+    <string name="error_email_taken">Un compte existe déjà avec cet e-mail</string>
+    <string name="error_password_required">Le mot de passe est obligatoire</string>
+    <string name="error_password_short">Le mot de passe doit contenir au moins 6 caractères</string>
+    <string name="error_password_mismatch">Les mots de passe ne correspondent pas</string>
+    <string name="error_goal_required">Choisissez un objectif principal</string>
+    <string name="toast_account_created">Compte créé ! Connectez-vous avec %1$s</string>
 </resources>
