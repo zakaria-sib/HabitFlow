@@ -1,0 +1,30 @@
+# Fichiers générés par Gradle / Android Studio
+*.iml
+.gradle/
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+.kotlin/
+
+# Configuration locale (chemin du SDK) : propre à chaque machine
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.ipr
+*.iws
+out/
+
+# Fichiers de signature et secrets
+*.jks
+*.keystore
+google-services.json
+
+# Logs et fichiers système
+*.log
+.DS_Store
+Thumbs.db
+
+# Remarque : le dossier apk/ (livrable app-debug.apk) est volontairement versionné.
