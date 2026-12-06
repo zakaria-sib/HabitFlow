@@ -13,9 +13,6 @@ import com.emsi.habitflow.model.Habit;
 import com.emsi.habitflow.model.User;
 import com.emsi.habitflow.util.DateUtils;
 
-import java.util.ArrayList;
-import java.util.List;
-
 /**
  * Jeu de données de démonstration du TP1. Chaque habitude est décrite « en
  * colonnes » dans des tableaux parallèles : l'élément i de chaque tableau
@@ -110,25 +107,5 @@ final class FakeData {
             return true;
         }
         return (daysAgo * 37 + i * 53) % 100 < SUCCESS_PERCENT[i];
-    }
-
-    // -------------------------------------------------------------------------
-    // Ancienne source en mémoire du TP1 (retirée quand tous les écrans
-    // liront la base de données)
-    // -------------------------------------------------------------------------
-
-    static List<Habit> createHabits() {
-        List<Habit> habits = new ArrayList<>();
-        for (int i = 0; i < NAMES.length; i++) {
-            Habit h = habit(i);
-            h.setId(i + 1);
-            boolean[] history = new boolean[Habit.HISTORY_DAYS];
-            for (int d = 0; d < Habit.HISTORY_DAYS; d++) {
-                history[d] = isDone(i, Habit.HISTORY_DAYS - 1 - d);
-            }
-            h.setHistory(history);
-            habits.add(h);
-        }
-        return habits;
     }
 }

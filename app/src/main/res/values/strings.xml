@@ -192,6 +192,7 @@
     <string name="format_stats_best_habit">Habitude la plus régulière : %1$s (%2$d %%)</string>
 
     <!-- F9 : Profil et paramètres (ProfileActivity) -->
+    <string name="format_stats_worst_habit">Habitude à renforcer : %1$s (%2$d %%)</string>
     <string name="title_profile">Mon profil</string>
     <string name="cd_avatar">Photo de profil</string>
     <string name="format_profile_goal">Objectif principal : %1$s</string>

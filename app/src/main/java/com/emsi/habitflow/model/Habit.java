@@ -2,7 +2,8 @@
  * Projet : HabitFlow
  * Fichier : Habit.java
  * Description : Modèle d'une habitude (objectif chiffré, fréquence, jours,
- *               rappel, historique des 30 derniers jours) et calcul des séries
+ *               rappel, date de début), planification des jours prévus et
+ *               conversions vers les codes stockés dans SQLite
  * Responsable(s) :
  * - NOM Prénom
  */
@@ -20,13 +21,12 @@ import java.util.Calendar;
  * de ressources {@code R.array.habit_categories} et {@code R.array.habit_units} :
  * aucun texte affiché n'est donc codé en dur dans le modèle.
  * <p>
- * L'historique couvre {@link #HISTORY_DAYS} jours : la dernière case
- * ({@code HISTORY_DAYS - 1}) correspond à aujourd'hui.
+ * Les réalisations (« fait tel jour ») ne sont pas dans le modèle : elles sont
+ * dans la table realisation, et les séries / taux sont calculés par
+ * ProgressCalculator à partir de ces dates.
  */
 public class Habit {
 
-    /** Nombre de jours d'historique conservés (suffisant pour la statistique « mois »). */
-    public static final int HISTORY_DAYS = 30;
     /** Nombre de jours de la semaine (index 0 = lundi ... 6 = dimanche). */
     public static final int DAYS_IN_WEEK = 7;
 
@@ -58,51 +58,20 @@ public class Habit {
     private boolean reminderEnabled;
     private int reminderHour;
     private int reminderMinute;
-    private boolean[] history = new boolean[HISTORY_DAYS];
-    /** Meilleure série connue avant la période d'historique (donnée fictive). */
-    private int bestStreakRecord;
 
     public Habit() {
         Arrays.fill(days, true);
         startDate = DateUtils.todayAtMidnight();
     }
 
-    /** Copie profonde : le formulaire de modification travaille sur une copie. */
-    public Habit copy() {
-        Habit h = new Habit();
-        h.id = id;
-        h.name = name;
-        h.categoryIndex = categoryIndex;
-        h.target = target;
-        h.unitIndex = unitIndex;
-        h.streakGoal = streakGoal;
-        h.frequency = frequency;
-        h.days = days.clone();
-        h.startDate = startDate;
-        h.reminderEnabled = reminderEnabled;
-        h.reminderHour = reminderHour;
-        h.reminderMinute = reminderMinute;
-        h.history = history.clone();
-        h.bestStreakRecord = bestStreakRecord;
-        return h;
-    }
-
     // ---------------------------------------------------------------------
-    // Logique métier : planification, séries, taux de réalisation
+    // Logique métier : planification
     // ---------------------------------------------------------------------
 
     /** Index du jour de la semaine (0 = lundi) d'une date donnée. */
     public static int dayIndexOf(Calendar calendar) {
         // Calendar.SUNDAY = 1 ... Calendar.SATURDAY = 7  ->  lundi = 0 ... dimanche = 6
         return (calendar.get(Calendar.DAY_OF_WEEK) + 5) % DAYS_IN_WEEK;
-    }
-
-    /** Date (minuit) correspondant à une case de l'historique. */
-    public static Calendar dateOfHistoryIndex(int index) {
-        Calendar c = Calendar.getInstance();
-        c.setTimeInMillis(DateUtils.todayAtMidnight());
-        c.add(Calendar.DAY_OF_YEAR, index - (HISTORY_DAYS - 1));
-        return c;
     }
 
     /** L'habitude est-elle prévue ce jour-là (fréquence + date de début) ? */
@@ -113,84 +82,10 @@ public class Habit {
         return frequency == FREQUENCY_DAILY || days[dayIndexOf(day)];
     }
 
-    public boolean isScheduledAtHistoryIndex(int index) {
-        return isScheduledOn(dateOfHistoryIndex(index));
-    }
-
     public boolean isScheduledToday() {
-        return isScheduledAtHistoryIndex(HISTORY_DAYS - 1);
-    }
-
-    public boolean isDoneToday() {
-        return history[HISTORY_DAYS - 1];
-    }
-
-    public void setDoneToday(boolean done) {
-        history[HISTORY_DAYS - 1] = done;
-    }
-
-    public boolean isDoneAtHistoryIndex(int index) {
-        return history[index];
-    }
-
-    /**
-     * Série actuelle : nombre de jours prévus consécutifs réalisés en remontant
-     * depuis aujourd'hui. Si aujourd'hui n'est pas encore coché, la série
-     * n'est pas cassée (la journée n'est pas terminée).
-     */
-    public int getCurrentStreak() {
-        int streak = 0;
-        for (int i = HISTORY_DAYS - 1; i >= 0; i--) {
-            if (!isScheduledAtHistoryIndex(i)) {
-                continue; // jour non prévu : ne casse pas la série
-            }
-            if (history[i]) {
-                streak++;
-            } else if (i != HISTORY_DAYS - 1) {
-                break;
-            }
-        }
-        return streak;
-    }
-
-    /** Meilleure série : maximum entre l'historique connu et le record fictif. */
-    public int getBestStreak() {
-        int best = 0;
-        int run = 0;
-        for (int i = 0; i < HISTORY_DAYS; i++) {
-            if (!isScheduledAtHistoryIndex(i)) {
-                continue;
-            }
-            if (history[i]) {
-                run++;
-                best = Math.max(best, run);
-            } else if (i != HISTORY_DAYS - 1) {
-                run = 0;
-            }
-        }
-        return Math.max(best, bestStreakRecord);
-    }
-
-    /** Nombre de jours prévus sur les {@code periodDays} derniers jours (aujourd'hui inclus). */
-    public int countScheduledDays(int periodDays) {
-        int count = 0;
-        for (int i = HISTORY_DAYS - periodDays; i < HISTORY_DAYS; i++) {
-            if (isScheduledAtHistoryIndex(i)) {
-                count++;
-            }
-        }
-        return count;
-    }
-
-    /** Nombre de jours prévus et réalisés sur les {@code periodDays} derniers jours. */
-    public int countDoneDays(int periodDays) {
-        int count = 0;
-        for (int i = HISTORY_DAYS - periodDays; i < HISTORY_DAYS; i++) {
-            if (history[i] && isScheduledAtHistoryIndex(i)) {
-                count++;
-            }
-        }
-        return count;
+        Calendar today = Calendar.getInstance();
+        today.setTimeInMillis(DateUtils.todayAtMidnight());
+        return isScheduledOn(today);
     }
 
     // ---------------------------------------------------------------------
@@ -266,8 +161,4 @@ public class Habit {
 
     public int getReminderMinute() { return reminderMinute; }
     public void setReminderMinute(int reminderMinute) { this.reminderMinute = reminderMinute; }
-
-    public void setHistory(boolean[] history) { this.history = history.clone(); }
-
-    public void setBestStreakRecord(int bestStreakRecord) { this.bestStreakRecord = bestStreakRecord; }
 }

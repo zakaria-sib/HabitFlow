@@ -4,7 +4,7 @@
   Fichier : activity_stats.xml
   Description : Interface des statistiques : choix de la période (Spinner),
                 taux de réalisation global et tableau récapitulatif par
-                habitude (TableLayout)
+                habitude (TableLayout), habitudes la plus et la moins régulières
   Responsable(s) :
    - NOM Prénom
 -->
@@ -205,6 +205,17 @@
                     android:padding="@dimen/space_s"
                     android:textColor="@color/accent_dark"
                     android:textSize="@dimen/text_body" />
+
+                <TextView
+                    android:id="@+id/text_worst_habit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:background="@drawable/bg_chip"
+                    android:padding="@dimen/space_s"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/text_body"
+                    android:visibility="gone" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

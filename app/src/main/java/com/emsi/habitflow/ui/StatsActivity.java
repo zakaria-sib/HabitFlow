@@ -1,8 +1,9 @@
 /*
  * Projet : HabitFlow
  * Fichier : StatsActivity.java
- * Description : Statistiques (F8) : taux de réalisation global et par habitude
- *               sur la période choisie (Spinner semaine / mois), tableau
+ * Description : Statistiques (F8) calculées depuis la base SQLite : taux de
+ *               réalisation global et par habitude sur la période choisie
+ *               (Spinner semaine / mois), meilleure et pire habitude, tableau
  *               récapitulatif construit dans un TableLayout
  * Responsable(s) :
  * - NOM Prénom
@@ -25,10 +26,11 @@ import androidx.annotation.ColorRes;
 import androidx.core.content.ContextCompat;
 
 import com.emsi.habitflow.R;
-import com.emsi.habitflow.data.HabitRepository;
-import com.emsi.habitflow.model.Habit;
+import com.emsi.habitflow.data.DatabaseHelper;
+import com.emsi.habitflow.data.SessionManager;
+import com.emsi.habitflow.model.HabitStats;
 import com.emsi.habitflow.util.Extras;
-import com.emsi.habitflow.util.HabitUi;
+import com.emsi.habitflow.util.ProgressCalculator;
 
 import java.util.List;
 
@@ -50,6 +52,7 @@ public class StatsActivity extends BaseActivity {
     private TextView textBestStreak;
     private TableLayout tableStats;
     private TextView textBestHabit;
+    private TextView textWorstHabit;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -69,6 +72,7 @@ public class StatsActivity extends BaseActivity {
         textBestStreak = findViewById(R.id.text_best_streak);
         tableStats = findViewById(R.id.table_stats);
         textBestHabit = findViewById(R.id.text_best_habit);
+        textWorstHabit = findViewById(R.id.text_worst_habit);
 
         // Spinner de période alimenté par un ArrayAdapter
         Spinner spinnerPeriod = findViewById(R.id.spinner_period);
@@ -91,9 +95,12 @@ public class StatsActivity extends BaseActivity {
         });
     }
 
-    /** Calcule et affiche les statistiques sur les {@code days} derniers jours. */
+    /** Lit les statistiques de la base et les affiche pour les {@code days} derniers jours. */
     private void showStats(int days) {
-        List<Habit> habits = HabitRepository.getInstance().getAll();
+        // COUNT + GROUP BY sur la période, voir DatabaseHelper.calculerStatistiques()
+        // TODO multithreading : exécuter hors du thread UI
+        List<HabitStats> stats = DatabaseHelper.getInstance(this)
+                .calculerStatistiques(SessionManager.getUtilisateurId(this), days);
 
         // On garde la ligne d'en-tête (index 0) et on supprime les anciennes lignes
         tableStats.removeViews(1, tableStats.getChildCount() - 1);
@@ -101,34 +108,42 @@ public class StatsActivity extends BaseActivity {
         int totalDone = 0;
         int totalPlanned = 0;
         int bestCurrentStreak = 0;
-        Habit bestHabit = null;
-        int bestRate = -1;
+        HabitStats best = null;
+        HabitStats worst = null;
 
-        for (Habit habit : habits) {
-            int done = habit.countDoneDays(days);
-            int planned = habit.countScheduledDays(days);
-            int rate = HabitUi.percent(done, planned);
-            totalDone += done;
-            totalPlanned += planned;
+        for (HabitStats habit : stats) {
+            totalDone += habit.getDone();
+            totalPlanned += habit.getPlanned();
             bestCurrentStreak = Math.max(bestCurrentStreak, habit.getCurrentStreak());
-            if (planned > 0 && rate > bestRate) {
-                bestRate = rate;
-                bestHabit = habit;
+            if (habit.getPlanned() > 0) {
+                if (best == null || habit.getRate() > best.getRate()) {
+                    best = habit;
+                }
+                if (worst == null || habit.getRate() < worst.getRate()) {
+                    worst = habit;
+                }
             }
-            tableStats.addView(createRow(habit.getName(), done, planned, rate));
+            tableStats.addView(createRow(habit.getName(), habit.getDone(), habit.getPlanned(), habit.getRate()));
         }
 
-        int globalRate = HabitUi.percent(totalDone, totalPlanned);
+        int globalRate = ProgressCalculator.calculerTaux(totalDone, totalPlanned);
         textGlobalRate.setText(getString(R.string.format_percent, globalRate));
         progressGlobal.setProgress(globalRate);
         textGlobalDetail.setText(getString(R.string.format_stats_global_detail, totalDone, totalPlanned));
-        textHabitsCount.setText(String.valueOf(habits.size()));
+        textHabitsCount.setText(String.valueOf(stats.size()));
         textBestStreak.setText(getString(R.string.format_days_count, bestCurrentStreak));
 
-        if (bestHabit == null) {
+        if (best == null) {
             textBestHabit.setText(R.string.stats_empty);
+            textWorstHabit.setVisibility(View.GONE);
         } else {
-            textBestHabit.setText(getString(R.string.format_stats_best_habit, bestHabit.getName(), bestRate));
+            textBestHabit.setText(getString(R.string.format_stats_best_habit, best.getName(), best.getRate()));
+            // La pire habitude n'a de sens que s'il y en a au moins deux à comparer
+            boolean showWorst = worst != best;
+            textWorstHabit.setVisibility(showWorst ? View.VISIBLE : View.GONE);
+            if (showWorst) {
+                textWorstHabit.setText(getString(R.string.format_stats_worst_habit, worst.getName(), worst.getRate()));
+            }
         }
     }
 

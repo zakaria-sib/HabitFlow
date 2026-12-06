@@ -20,13 +20,16 @@ import android.text.TextUtils;
 import androidx.annotation.Nullable;
 
 import com.emsi.habitflow.model.Habit;
+import com.emsi.habitflow.model.HabitStats;
 import com.emsi.habitflow.model.User;
 import com.emsi.habitflow.util.DateUtils;
 import com.emsi.habitflow.util.PasswordUtils;
 import com.emsi.habitflow.util.ProgressCalculator;
 
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
@@ -97,6 +100,8 @@ public final class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_ROW_ID = "_id";
     /** 1 si l'habitude a une réalisation à la date du jour, sinon 0. */
     public static final String COL_FAIT_AUJOURDHUI = "fait_aujourdhui";
+    /** Nombre de réalisations d'une habitude sur la période (COUNT ... GROUP BY). */
+    public static final String COL_NB_FAITS = "nb_faits";
 
     // --- Schéma ------------------------------------------------------------------------
     private static final String SQL_CREATE_UTILISATEUR =
@@ -472,6 +477,55 @@ public final class DatabaseHelper extends SQLiteOpenHelper {
     public int calculerSerieActuelle(Habit habit) {
         return ProgressCalculator.calculerSerieActuelle(habit, lireDatesRealisees(habit.getId()),
                 Calendar.getInstance());
+    }
+
+    // =================================================================================
+    // Statistiques
+    // =================================================================================
+
+    /**
+     * Statistiques de chaque habitude de l'utilisateur sur les {@code nbJours}
+     * derniers jours (aujourd'hui inclus) :
+     * <ul>
+     *   <li>jours réalisés : COUNT des réalisations de la période, regroupées
+     *       par habitude (LEFT JOIN + GROUP BY : une habitude sans réalisation
+     *       apparaît avec 0) ;</li>
+     *   <li>jours prévus : déduits de la fréquence, des jours cochés et de la
+     *       date de début (ProgressCalculator) ;</li>
+     *   <li>série actuelle : calculée depuis la table realisation.</li>
+     * </ul>
+     */
+    public List<HabitStats> calculerStatistiques(long utilisateurId, int nbJours) {
+        Calendar today = Calendar.getInstance();
+        String debutPeriode = DateUtils.toDbDate(DateUtils.daysAgo(nbJours - 1));
+        String finPeriode = DateUtils.toDbDate(today);
+
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor cursor = db.rawQuery(SELECT_HABITUDE + ", COUNT(r." + COL_ID + ") AS " + COL_NB_FAITS
+                        + " FROM " + TABLE_HABITUDE + " h"
+                        + " LEFT JOIN " + TABLE_REALISATION + " r ON r." + COL_HABITUDE_ID + " = h." + COL_ID
+                        + " AND r." + COL_DATE + " >= ? AND r." + COL_DATE + " <= ?"
+                        + " AND r." + COL_DATE + " >= h." + COL_DATE_DEBUT
+                        + " WHERE h." + COL_UTILISATEUR_ID + " = ?"
+                        + " GROUP BY h." + COL_ID
+                        + " ORDER BY h." + COL_NOM + " COLLATE NOCASE",
+                new String[]{debutPeriode, finPeriode, String.valueOf(utilisateurId)});
+
+        List<HabitStats> stats = new ArrayList<>();
+        try {
+            int nbFaitsIndex = cursor.getColumnIndexOrThrow(COL_NB_FAITS);
+            while (cursor.moveToNext()) {
+                Habit habit = lireHabitude(cursor);
+                int prevus = ProgressCalculator.compterJoursPrevus(habit, today, nbJours);
+                // Une case cochée un jour non prévu ne doit pas dépasser 100 %
+                int faits = Math.min(cursor.getInt(nbFaitsIndex), prevus);
+                stats.add(new HabitStats(habit.getId(), habit.getName(), faits, prevus,
+                        ProgressCalculator.calculerTaux(faits, prevus), calculerSerieActuelle(habit)));
+            }
+        } finally {
+            cursor.close();
+        }
+        return stats;
     }
 
     // =================================================================================
