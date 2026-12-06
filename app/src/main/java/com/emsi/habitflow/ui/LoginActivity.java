@@ -49,7 +49,7 @@ public class LoginActivity extends BaseActivity {
                 if (!TextUtils.isEmpty(email)) {
                     // Pré-remplissage de l'e-mail saisi dans l'écran d'inscription
                     editEmail.setText(email);
-                    editPassword.setText("");
+                    editPassword.getText().clear();
                     editPassword.requestFocus();
                 }
             });
@@ -105,7 +105,7 @@ public class LoginActivity extends BaseActivity {
         User user = UserRepository.getInstance().login(email, password);
         if (user == null) {
             Toast.makeText(this, R.string.error_login_failed, Toast.LENGTH_SHORT).show();
-            editPassword.setText("");
+            editPassword.getText().clear();
             editPassword.requestFocus();
             return;
         }

@@ -2,7 +2,8 @@
 <!--
   Projet : HabitFlow
   Fichier : AndroidManifest.xml
-  Description : Déclaration de l'application, du thème unique et des activités
+  Description : Déclaration de l'application, du thème unique et des 7 activités
+                (LoginActivity est l'activité de lancement)
   Responsable(s) :
    - NOM Prénom
 -->
@@ -18,12 +19,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.HabitFlow">
 
-        <activity
-            android:name=".ui.RegisterActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <!-- Activité de lancement -->
+        <!-- F1 : activité de lancement -->
         <activity
             android:name=".ui.LoginActivity"
             android:exported="true"
@@ -35,25 +31,36 @@
             </intent-filter>
         </activity>
 
+        <!-- F2 -->
+        <activity
+            android:name=".ui.RegisterActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- F3 -->
         <activity
             android:name=".ui.MainActivity"
             android:exported="false" />
 
-        <!-- Activité étudiée pour le cycle de vie : PAS de configChanges,
-             afin qu'Android la détruise et la recrée lors d'une rotation -->
+        <!-- F4, F5, F6 : activité étudiée pour le cycle de vie. PAS de
+             android:configChanges, afin qu'Android la détruise et la recrée
+             lors d'une rotation (onSaveInstanceState / onRestoreInstanceState). -->
         <activity
             android:name=".ui.AddHabitActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- F7 -->
         <activity
             android:name=".ui.HabitDetailActivity"
             android:exported="false" />
 
+        <!-- F8 -->
         <activity
             android:name=".ui.StatsActivity"
             android:exported="false" />
 
+        <!-- F9 -->
         <activity
             android:name=".ui.ProfileActivity"
             android:exported="false" />
