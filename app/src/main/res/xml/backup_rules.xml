@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-   Sample backup rules file; uncomment and customize as necessary.
-   See https://developer.android.com/guide/topics/data/autobackup
-   for details.
-   Note: This file is ignored for devices older than API 31
-   See https://developer.android.com/about/versions/12/backup-restore
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : HabitFlow
+  Fichier : backup_rules.xml
+  Description : Règles de sauvegarde automatique Android (API 23 à 30) : rien de spécifique au TP1
+  Responsable(s) :
+   - NOM Prénom
 -->
 <full-backup-content>
-    <!--
-   <include domain="sharedpref" path="."/>
-   <exclude domain="sharedpref" path="device.xml"/>
--->
+    <!-- Exemple : <include domain="sharedpref" path="." /> (à configurer avec la base de données) -->
 </full-backup-content>

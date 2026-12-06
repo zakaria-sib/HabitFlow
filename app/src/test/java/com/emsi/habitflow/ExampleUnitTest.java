@@ -1,3 +1,10 @@
+/*
+ * Projet : HabitFlow
+ * Fichier : ExampleUnitTest.java
+ * Description : Test unitaire d'exemple généré par Android Studio (exécuté sur la JVM)
+ * Responsable(s) :
+ * - NOM Prénom
+ */
 package com.emsi.habitflow;
 
 import org.junit.Test;

@@ -1,9 +1,181 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.HabitFlow" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : HabitFlow
+  Fichier : themes.xml
+  Description : Thème unique de l'application et styles des composants
+                (boutons, champs, Toolbar, titres, boîtes de dialogue)
+  Responsable(s) :
+   - NOM Prénom
+-->
+<resources>
+
+    <!--
+      Thème « Bridge » : il donne accès aux composants Material (FloatingActionButton…)
+      SANS remplacer les Button par des MaterialButton. Les Button restent des
+      AppCompatButton, donc android:background (nos shapes) est bien appliqué.
+    -->
+    <style name="Theme.HabitFlow" parent="Theme.MaterialComponents.Light.NoActionBar.Bridge">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorControlActivated">@color/primary</item>
+        <item name="colorControlNormal">@color/text_secondary</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.HabitFlow.AlertDialog</item>
+        <item name="android:datePickerDialogTheme">@style/ThemeOverlay.HabitFlow.Picker</item>
+        <item name="android:timePickerDialogTheme">@style/ThemeOverlay.HabitFlow.Picker</item>
     </style>
 
-    <style name="Theme.HabitFlow" parent="Base.Theme.HabitFlow" />
+    <!-- Boîtes de dialogue (AlertDialog) : boutons verts -->
+    <style name="ThemeOverlay.HabitFlow.AlertDialog" parent="ThemeOverlay.AppCompat.Dialog.Alert">
+        <item name="colorAccent">@color/primary</item>
+        <item name="android:colorAccent">@color/primary</item>
+    </style>
+
+    <!-- DatePickerDialog / TimePickerDialog : en-tête et sélection en vert -->
+    <style name="ThemeOverlay.HabitFlow.Picker" parent="android:Theme.Material.Light.Dialog">
+        <item name="android:colorAccent">@color/primary</item>
+        <item name="android:colorPrimary">@color/primary</item>
+    </style>
+
+    <!-- Toolbar : fond vert, titre et icônes blancs -->
+    <style name="Widget.HabitFlow.Toolbar" parent="Widget.AppCompat.Toolbar">
+        <item name="android:background">@color/primary</item>
+        <item name="android:minHeight">?attr/actionBarSize</item>
+        <item name="titleTextColor">@color/white</item>
+        <item name="subtitleTextColor">@color/header_text_secondary</item>
+    </style>
+
+    <!-- Boutons (les shapes bg_button_* sont appliquées via android:background) -->
+    <style name="Widget.HabitFlow.Button" parent="Widget.AppCompat.Button">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:paddingStart">@dimen/space_xl</item>
+        <item name="android:paddingEnd">@dimen/space_xl</item>
+        <item name="android:textSize">@dimen/text_subtitle</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="Widget.HabitFlow.Button.Primary">
+        <item name="android:background">@drawable/bg_button_primary</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="Widget.HabitFlow.Button.Accent">
+        <item name="android:background">@drawable/bg_button_accent</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="Widget.HabitFlow.Button.Outline">
+        <item name="android:background">@drawable/bg_button_outline</item>
+        <item name="android:textColor">@color/primary</item>
+    </style>
+
+    <style name="Widget.HabitFlow.Button.Danger">
+        <item name="android:background">@drawable/bg_button_danger</item>
+        <item name="android:textColor">@color/error</item>
+    </style>
+
+    <!-- Bouton « valeur » (date, heure) : ressemble à un champ de saisie -->
+    <style name="Widget.HabitFlow.Button.Field">
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:paddingStart">@dimen/space_l</item>
+        <item name="android:drawablePadding">@dimen/space_m</item>
+        <item name="drawableTint">@color/primary</item>
+    </style>
+
+    <!-- Champs de saisie avec la shape bg_input -->
+    <style name="Widget.HabitFlow.EditText" parent="Widget.AppCompat.EditText">
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:minHeight">@dimen/input_height</item>
+        <item name="android:paddingStart">@dimen/space_l</item>
+        <item name="android:paddingEnd">@dimen/space_l</item>
+        <item name="android:textSize">@dimen/text_subtitle</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:drawablePadding">@dimen/space_m</item>
+        <item name="drawableTint">@color/primary</item>
+    </style>
+
+    <style name="Widget.HabitFlow.Spinner" parent="Widget.AppCompat.Spinner">
+        <item name="android:background">@drawable/bg_spinner</item>
+        <item name="android:minHeight">@dimen/input_height</item>
+        <item name="android:popupBackground">@drawable/bg_card</item>
+    </style>
+
+    <!-- Carte blanche arrondie (shape bg_card) -->
+    <style name="HabitFlow.Card" parent="">
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:padding">@dimen/space_l</item>
+    </style>
+
+    <!-- Typographie -->
+    <style name="TextAppearance.HabitFlow.Headline" parent="TextAppearance.AppCompat">
+        <item name="android:textSize">@dimen/text_headline</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="TextAppearance.HabitFlow.Title" parent="TextAppearance.AppCompat">
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="TextAppearance.HabitFlow.Subtitle" parent="TextAppearance.AppCompat">
+        <item name="android:textSize">@dimen/text_subtitle</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="TextAppearance.HabitFlow.Body" parent="TextAppearance.AppCompat">
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.HabitFlow.Caption" parent="TextAppearance.AppCompat">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <!-- Libellé au-dessus d'un champ de formulaire -->
+    <style name="HabitFlow.FormLabel" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_l</item>
+        <item name="android:layout_marginBottom">@dimen/space_xs</item>
+        <item name="android:textAppearance">@style/TextAppearance.HabitFlow.Caption</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <!-- Titre de section dans une carte -->
+    <style name="HabitFlow.SectionTitle" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/space_s</item>
+        <item name="android:textAppearance">@style/TextAppearance.HabitFlow.Subtitle</item>
+        <item name="android:textColor">@color/primary</item>
+    </style>
+
+    <!-- Cellules des TableLayout -->
+    <style name="HabitFlow.TableCell" parent="">
+        <item name="android:padding">@dimen/space_s</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="HabitFlow.TableCell.Header">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/primary_dark</item>
+    </style>
 </resources>

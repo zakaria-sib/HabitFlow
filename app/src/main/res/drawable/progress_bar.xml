@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : HabitFlow
+  Fichier : progress_bar.xml
+  Description : Barre de progression personnalisée : piste grise arrondie et progression verte
+  Responsable(s) :
+   - NOM Prénom
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/day_off" />
+            <corners android:radius="@dimen/radius_chip" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape android:shape="rectangle">
+                <solid android:color="@color/primary" />
+                <corners android:radius="@dimen/radius_chip" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>

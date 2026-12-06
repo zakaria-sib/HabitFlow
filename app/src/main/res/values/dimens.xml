@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : HabitFlow
+  Fichier : dimens.xml
+  Description : Dimensions communes (espacements, rayons des shapes, tailles
+                de texte et d'icônes) pour un design cohérent
+  Responsable(s) :
+   - NOM Prénom
+-->
+<resources>
+    <!-- Espacements -->
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_s">8dp</dimen>
+    <dimen name="space_m">12dp</dimen>
+    <dimen name="space_l">16dp</dimen>
+    <dimen name="space_xl">24dp</dimen>
+    <dimen name="space_xxl">32dp</dimen>
+    <dimen name="fab_bottom_space">88dp</dimen>
+    <dimen name="form_max_width">520dp</dimen>
+
+    <!-- Rayons et contours des shapes -->
+    <dimen name="radius_button">14dp</dimen>
+    <dimen name="radius_input">12dp</dimen>
+    <dimen name="radius_card">18dp</dimen>
+    <dimen name="radius_chip">50dp</dimen>
+    <dimen name="stroke_default">1dp</dimen>
+    <dimen name="stroke_focused">2dp</dimen>
+    <dimen name="stroke_button">1.5dp</dimen>
+
+    <!-- Tailles de composants -->
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="input_height">52dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+    <dimen name="icon_small">18dp</dimen>
+    <dimen name="icon_circle">44dp</dimen>
+    <dimen name="logo_size">88dp</dimen>
+    <dimen name="avatar_size">96dp</dimen>
+    <dimen name="day_dot">34dp</dimen>
+    <dimen name="progress_height">10dp</dimen>
+    <dimen name="item_min_height">72dp</dimen>
+    <dimen name="list_divider">10dp</dimen>
+
+    <!-- Tailles de texte -->
+    <dimen name="text_caption">12sp</dimen>
+    <dimen name="text_body">14sp</dimen>
+    <dimen name="text_subtitle">16sp</dimen>
+    <dimen name="text_title">20sp</dimen>
+    <dimen name="text_headline">26sp</dimen>
+    <dimen name="text_display">34sp</dimen>
+</resources>

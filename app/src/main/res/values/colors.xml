@@ -1,5 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : HabitFlow
+  Fichier : colors.xml
+  Description : Palette de couleurs unique de l'application (vert principal,
+                accent orange, neutres). Aucune couleur n'est écrite en dur ailleurs.
+  Responsable(s) :
+   - NOM Prénom
+-->
 <resources>
-    <color name="black">#FF000000</color>
+    <!-- Couleur principale : vert -->
+    <color name="primary">#2E7D5B</color>
+    <color name="primary_dark">#1D5A40</color>
+    <color name="primary_medium">#3F9A72</color>
+    <color name="primary_soft">#A9D8C0</color>
+    <color name="primary_light">#E4F3EB</color>
+
+    <!-- Accent : orange -->
+    <color name="accent">#F57C00</color>
+    <color name="accent_dark">#D96C00</color>
+    <color name="accent_light">#FFF1E0</color>
+
+    <!-- Fonds et surfaces -->
+    <color name="background">#F4F7F5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="divider">#DCE4E0</color>
+    <color name="day_off">#E9EEEC</color>
+    <color name="header_track">#4DFFFFFF</color>
+    <color name="header_text_secondary">#D9FFFFFF</color>
+
+    <!-- Textes -->
+    <color name="text_primary">#1B2A23</color>
+    <color name="text_secondary">#5E6E67</color>
+    <color name="text_hint">#93A19A</color>
+
+    <!-- États -->
+    <color name="error">#C62828</color>
+    <color name="error_light">#FDECEA</color>
+
+    <!-- Barres système (bord à bord) -->
+    <color name="transparent">#00000000</color>
+    <color name="nav_bar_scrim">#B3000000</color>
+
     <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
 </resources>

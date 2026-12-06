@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : HabitFlow
+  Fichier : bg_avatar.xml
+  Description : Shape ovale blanche avec contour orange (avatar et logo)
+  Responsable(s) :
+   - NOM Prénom
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/surface" />
+    <stroke android:width="@dimen/stroke_focused" android:color="@color/accent" />
+</shape>

@@ -1,3 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : HabitFlow
+  Fichier : strings.xml
+  Description : Tous les textes de l'interface (en français) et les listes
+                des Spinner / RadioButton
+  Responsable(s) :
+   - NOM Prénom
+-->
 <resources>
     <string name="app_name">HabitFlow</string>
+
+    <!-- Formats (non traduisibles) -->
+    <string name="format_time" translatable="false">%1$02d:%2$02d</string>
+    <string name="format_percent" translatable="false">%1$d %%</string>
+
+    <!-- Listes : catégories, unités, jours, objectifs -->
+    <string-array name="habit_categories">
+        <item>Santé</item>
+        <item>Sport</item>
+        <item>Études</item>
+        <item>Bien-être</item>
+        <item>Productivité</item>
+        <item>Autre</item>
+    </string-array>
+    <string-array name="habit_units">
+        <item>verres</item>
+        <item>minutes</item>
+        <item>heures</item>
+        <item>pas</item>
+        <item>pages</item>
+        <item>fois</item>
+    </string-array>
+    <string-array name="day_letters">
+        <item>L</item>
+        <item>M</item>
+        <item>M</item>
+        <item>J</item>
+        <item>V</item>
+        <item>S</item>
+        <item>D</item>
+    </string-array>
+    <string-array name="user_goals">
+        <item>Santé</item>
+        <item>Productivité</item>
+        <item>Bien-être</item>
+    </string-array>
+
+    <!-- Commun -->
+    <string name="action_back">Retour</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_ok">OK</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_edit">Modifier</string>
+    <string name="cd_logo">Logo HabitFlow</string>
+    <string name="cd_category_icon">Icône de la catégorie</string>
+    <string name="frequency_daily">Quotidienne</string>
+    <string name="format_weekly">Hebdo : %1$s</string>
+    <string name="format_target">%1$d %2$s par jour</string>
+    <string name="format_reminder">Rappel à %1$s</string>
+    <string name="reminder_none">Aucun rappel</string>
 </resources>

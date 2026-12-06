@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : HabitFlow
+  Fichier : bg_input.xml
+  Description : Shape (selector) des champs de saisie : fond blanc arrondi, contour vert épais quand le champ a le focus
+  Responsable(s) :
+   - NOM Prénom
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/surface" />
+            <stroke android:width="@dimen/stroke_focused" android:color="@color/primary" />
+            <corners android:radius="@dimen/radius_input" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/surface" />
+            <stroke android:width="@dimen/stroke_default" android:color="@color/divider" />
+            <corners android:radius="@dimen/radius_input" />
+        </shape>
+    </item>
+</selector>
