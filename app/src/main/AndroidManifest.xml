@@ -49,6 +49,10 @@
         <activity
             android:name=".ui.HabitDetailActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".ui.StatsActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
