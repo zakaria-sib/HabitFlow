@@ -103,8 +103,12 @@ public class HabitCursorAdapter extends SimpleCursorAdapter {
         checkDone.setOnCheckedChangeListener((button, isChecked) ->
                 listener.onDoneChanged(habitId, habitName, isChecked));
 
-        view.findViewById(R.id.button_more).setOnClickListener(v ->
-                listener.onMoreClicked(habitId, habitName, doneToday, v));
+        // ImageButton se rend focusable dans son constructeur (après lecture du XML) :
+        // android:focusable="false" est ignoré, on le retire donc ici. Sinon le
+        // bouton capte le focus et les clics sur la ligne (OnItemClickListener) sont perdus.
+        View buttonMore = view.findViewById(R.id.button_more);
+        buttonMore.setFocusable(false);
+        buttonMore.setOnClickListener(v -> listener.onMoreClicked(habitId, habitName, doneToday, v));
     }
 
     /**

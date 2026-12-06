@@ -17,6 +17,7 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TableRow;
@@ -196,11 +197,15 @@ public class HabitDetailActivity extends BaseActivity {
             TextView letter = createCell(letters[Habit.dayIndexOf(day)], true);
             rowLetters.addView(letter);
 
+            // La colonne (stretchColumns) impose sa largeur à la cellule : la pastille
+            // est centrée dans un FrameLayout pour rester ronde (dotSize x dotSize).
+            FrameLayout cell = new FrameLayout(this);
+            cell.setLayoutParams(new TableRow.LayoutParams(
+                    TableRow.LayoutParams.MATCH_PARENT, TableRow.LayoutParams.WRAP_CONTENT));
             ImageView dot = new ImageView(this);
-            TableRow.LayoutParams dotParams = new TableRow.LayoutParams(dotSize, dotSize);
-            dotParams.gravity = Gravity.CENTER_HORIZONTAL;
-            dot.setLayoutParams(dotParams);
+            dot.setLayoutParams(new FrameLayout.LayoutParams(dotSize, dotSize, Gravity.CENTER));
             dot.setPadding(padding, padding, padding, padding);
+            cell.addView(dot);
             String dayLabel = DateUtils.formatShortDate(day.getTimeInMillis());
             if (!habit.isScheduledOn(day)) {
                 dot.setBackgroundResource(R.drawable.bg_day_off);
@@ -213,7 +218,7 @@ public class HabitDetailActivity extends BaseActivity {
                 dot.setBackgroundResource(R.drawable.bg_day_missed);
                 dot.setContentDescription(getString(R.string.cd_day_missed, dayLabel));
             }
-            rowDots.addView(dot);
+            rowDots.addView(cell);
 
             String dateText = isToday ? getString(R.string.detail_today_short)
                     : String.valueOf(day.get(Calendar.DAY_OF_MONTH));

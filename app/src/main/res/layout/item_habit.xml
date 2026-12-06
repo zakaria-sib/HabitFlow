@@ -9,7 +9,9 @@
    - NOM Prénom
 -->
 <!-- La CheckBox et l'ImageButton sont focusable="false" : sinon ils captent
-     le focus et le clic sur la ligne (OnItemClickListener) ne fonctionne plus. -->
+     le focus et le clic sur la ligne (OnItemClickListener) ne fonctionne plus.
+     L'ImageButton redevient focusable dans son constructeur : HabitCursorAdapter
+     appelle donc aussi setFocusable(false) dans bindView(). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
