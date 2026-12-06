@@ -53,6 +53,10 @@
         <activity
             android:name=".ui.StatsActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".ui.ProfileActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
