@@ -38,6 +38,13 @@
         <activity
             android:name=".ui.MainActivity"
             android:exported="false" />
+
+        <!-- Activité étudiée pour le cycle de vie : PAS de configChanges,
+             afin qu'Android la détruise et la recrée lors d'une rotation -->
+        <activity
+            android:name=".ui.AddHabitActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

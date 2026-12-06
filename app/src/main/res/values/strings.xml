@@ -102,4 +102,46 @@
     <string name="link_create_account">Pas encore de compte ? <b>Créer un compte</b></string>
     <string name="login_demo_hint">Compte de démo : demo@emsi.ma / 123456</string>
     <string name="error_login_failed">E-mail ou mot de passe incorrect</string>
+
+    <!-- F4, F5, F6 : Ajout / modification d'une habitude (AddHabitActivity) -->
+    <string name="title_add_habit">Nouvelle habitude</string>
+    <string name="title_edit_habit">Modifier l\'habitude</string>
+    <string name="section_habit">Habitude</string>
+    <string name="label_habit_name">Nom de l\'habitude</string>
+    <string name="hint_habit_name">Ex. Boire de l\'eau</string>
+    <string name="label_category">Catégorie</string>
+    <string name="section_goal">Objectif</string>
+    <string name="label_target">Objectif chiffré</string>
+    <string name="hint_target">Ex. 8</string>
+    <string name="label_unit">Unité</string>
+    <string name="label_streak_goal">Objectif de série (jours consécutifs)</string>
+    <string name="hint_streak_goal">Ex. 21</string>
+    <string name="target_preview_empty">Indiquez une quantité à atteindre chaque jour.</string>
+    <string name="format_target_preview">Objectif : %1$s</string>
+    <string name="section_frequency">Fréquence</string>
+    <string name="frequency_daily_option">Quotidienne</string>
+    <string name="frequency_weekly_option">Hebdomadaire</string>
+    <string name="label_days">Jours concernés</string>
+    <string name="day_mon">Lun</string>
+    <string name="day_tue">Mar</string>
+    <string name="day_wed">Mer</string>
+    <string name="day_thu">Jeu</string>
+    <string name="day_fri">Ven</string>
+    <string name="day_sat">Sam</string>
+    <string name="day_sun">Dim</string>
+    <string name="label_start_date">Date de début</string>
+    <string name="section_reminder">Rappel</string>
+    <string name="label_reminder_switch">Activer le rappel quotidien</string>
+    <string name="label_reminder_time">Heure du rappel</string>
+    <string name="reminder_note">Les notifications réelles arriveront dans une prochaine version.</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="error_habit_name_required">Le nom de l\'habitude est obligatoire</string>
+    <string name="error_target_invalid">L\'objectif doit être un nombre supérieur à 0</string>
+    <string name="error_streak_goal_invalid">La série visée doit être supérieure à 0</string>
+    <string name="error_days_required">Choisissez au moins un jour pour une habitude hebdomadaire</string>
+    <string name="error_habit_not_found">Habitude introuvable</string>
+    <string name="dialog_discard_title">Abandonner la saisie ?</string>
+    <string name="dialog_discard_message">Les informations saisies ne seront pas enregistrées.</string>
+    <string name="dialog_discard_confirm">Abandonner</string>
+    <string name="dialog_discard_keep">Continuer</string>
 </resources>
