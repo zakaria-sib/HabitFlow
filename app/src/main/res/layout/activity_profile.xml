@@ -3,7 +3,8 @@
   Projet : HabitFlow
   Fichier : activity_profile.xml
   Description : Interface du profil : avatar, nom, e-mail, objectif principal,
-                heure de rappel par défaut et bouton de déconnexion
+                heure de rappel par défaut, option notifications et bouton de
+                déconnexion
   Responsable(s) :
    - NOM Prénom
 -->
@@ -139,6 +140,23 @@
                         android:paddingStart="@dimen/space_l"
                         android:paddingEnd="@dimen/space_l" />
                 </LinearLayout>
+
+                <!-- Option notifications : enregistrée dans la colonne utilisateur.notifications -->
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/switch_notifications"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:minHeight="@dimen/touch_target"
+                    android:text="@string/profile_notifications"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_subtitle" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/profile_notifications_hint"
+                    android:textAppearance="@style/TextAppearance.HabitFlow.Caption" />
             </LinearLayout>
 
             <!-- Activité -->

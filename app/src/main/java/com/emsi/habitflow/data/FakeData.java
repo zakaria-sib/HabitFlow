@@ -131,12 +131,4 @@ final class FakeData {
         }
         return habits;
     }
-
-    static List<User> createUsers() {
-        List<User> users = new ArrayList<>();
-        User demo = new User(DEMO_NAME, DEMO_EMAIL, DEMO_PASSWORD, DEMO_GOAL);
-        demo.setDefaultReminder(8, 30);
-        users.add(demo);
-        return users;
-    }
 }

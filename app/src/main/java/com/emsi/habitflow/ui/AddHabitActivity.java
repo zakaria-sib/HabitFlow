@@ -35,7 +35,8 @@ import androidx.appcompat.widget.SwitchCompat;
 
 import com.emsi.habitflow.R;
 import com.emsi.habitflow.data.HabitRepository;
-import com.emsi.habitflow.data.UserRepository;
+import com.emsi.habitflow.data.DatabaseHelper;
+import com.emsi.habitflow.data.SessionManager;
 import com.emsi.habitflow.model.Habit;
 import com.emsi.habitflow.model.User;
 import com.emsi.habitflow.util.DateUtils;
@@ -314,7 +315,8 @@ public class AddHabitActivity extends BaseActivity {
     /** Valeurs par défaut d'une nouvelle habitude. */
     private void fillDefaults() {
         startDate = DateUtils.todayAtMidnight();
-        User user = UserRepository.getInstance().getCurrentUser();
+        // TODO multithreading : exécuter hors du thread UI
+        User user = DatabaseHelper.getInstance(this).trouverUtilisateurParId(SessionManager.getUtilisateurId(this));
         reminderHour = user != null ? user.getDefaultReminderHour() : 8;
         reminderMinute = user != null ? user.getDefaultReminderMinute() : 0;
         for (CheckBox check : dayChecks) {

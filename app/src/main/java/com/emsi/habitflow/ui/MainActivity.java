@@ -29,7 +29,8 @@ import androidx.appcompat.app.AlertDialog;
 import com.emsi.habitflow.R;
 import com.emsi.habitflow.adapter.HabitAdapter;
 import com.emsi.habitflow.data.HabitRepository;
-import com.emsi.habitflow.data.UserRepository;
+import com.emsi.habitflow.data.DatabaseHelper;
+import com.emsi.habitflow.data.SessionManager;
 import com.emsi.habitflow.model.Habit;
 import com.emsi.habitflow.model.User;
 import com.emsi.habitflow.util.DateUtils;
@@ -57,6 +58,7 @@ public class MainActivity extends BaseActivity implements HabitAdapter.Listener 
     private HabitAdapter adapter;
 
     private String username;
+    private User currentUser;
     private TextView textProgress;
     private TextView textProgressPercent;
     private TextView textEncouragement;
@@ -89,8 +91,9 @@ public class MainActivity extends BaseActivity implements HabitAdapter.Listener 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Sécurité : si le processus a été tué, la session (en mémoire) est perdue
-        User currentUser = UserRepository.getInstance().getCurrentUser();
+        // Sécurité : aucune session (SharedPreferences) ou compte introuvable -> Login
+        // TODO multithreading : exécuter hors du thread UI
+        currentUser = DatabaseHelper.getInstance(this).trouverUtilisateurParId(SessionManager.getUtilisateurId(this));
         if (currentUser == null) {
             startActivity(new Intent(this, LoginActivity.class));
             finish();
@@ -268,10 +271,9 @@ public class MainActivity extends BaseActivity implements HabitAdapter.Listener 
             startActivity(intent);
             return true;
         } else if (itemId == R.id.action_profile) {
-            User user = UserRepository.getInstance().getCurrentUser();
             Intent intent = new Intent(this, ProfileActivity.class);
             intent.putExtra(Extras.USERNAME, username);
-            intent.putExtra(Extras.EMAIL, user != null ? user.getEmail() : "");
+            intent.putExtra(Extras.EMAIL, currentUser.getEmail());
             startActivity(intent);
             return true;
         } else if (itemId == R.id.action_about) {

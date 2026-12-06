@@ -2,7 +2,8 @@
  * Projet : HabitFlow
  * Fichier : LoginActivity.java
  * Description : Interface de connexion (F1), activité de lancement :
- *               vérification des champs puis accès au tableau de bord
+ *               vérification des champs, authentification dans la base SQLite
+ *               (mot de passe haché) et ouverture de la session
  * Responsable(s) :
  * - NOM Prénom
  */
@@ -21,7 +22,8 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 
 import com.emsi.habitflow.R;
-import com.emsi.habitflow.data.UserRepository;
+import com.emsi.habitflow.data.DatabaseHelper;
+import com.emsi.habitflow.data.SessionManager;
 import com.emsi.habitflow.model.User;
 import com.emsi.habitflow.util.Extras;
 import com.emsi.habitflow.util.ValidationUtils;
@@ -29,6 +31,7 @@ import com.emsi.habitflow.util.ValidationUtils;
 /**
  * Navigation :
  * <ul>
+ *   <li>session déjà ouverte (SharedPreferences) -> MainActivity directement</li>
  *   <li>« Se connecter » (champs valides) -> MainActivity, avec putExtra("username")</li>
  *   <li>« Créer un compte » -> RegisterActivity, qui renvoie l'e-mail saisi</li>
  * </ul>
@@ -57,6 +60,19 @@ public class LoginActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Session mémorisée : l'utilisateur reste connecté après fermeture de l'application
+        long sessionId = SessionManager.getUtilisateurId(this);
+        if (sessionId != SessionManager.NO_USER) {
+            // TODO multithreading : exécuter hors du thread UI
+            User user = DatabaseHelper.getInstance(this).trouverUtilisateurParId(sessionId);
+            if (user != null) {
+                openMain(user);
+                return;
+            }
+            SessionManager.fermerSession(this); // compte introuvable : session invalide
+        }
+
         setContentView(R.layout.activity_login);
         applySystemBarInsets(findViewById(R.id.root), null);
 
@@ -102,7 +118,8 @@ public class LoginActivity extends BaseActivity {
             return;
         }
 
-        User user = UserRepository.getInstance().login(email, password);
+        // TODO multithreading : exécuter hors du thread UI
+        User user = DatabaseHelper.getInstance(this).authentifier(email, password);
         if (user == null) {
             Toast.makeText(this, R.string.error_login_failed, Toast.LENGTH_SHORT).show();
             editPassword.getText().clear();
@@ -110,7 +127,12 @@ public class LoginActivity extends BaseActivity {
             return;
         }
 
-        // Transmission du nom de l'utilisateur au tableau de bord
+        SessionManager.ouvrirSession(this, user.getId());
+        openMain(user);
+    }
+
+    /** Transmission du nom de l'utilisateur au tableau de bord. */
+    private void openMain(User user) {
         Intent intent = new Intent(this, MainActivity.class);
         intent.putExtra(Extras.USERNAME, user.getName());
         startActivity(intent);

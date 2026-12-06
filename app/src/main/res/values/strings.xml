@@ -60,6 +60,8 @@
     <string name="format_reminder">Rappel à %1$s</string>
     <string name="reminder_none">Aucun rappel</string>
 
+    <string name="error_db_write">Échec de l\'enregistrement dans la base de données</string>
+
     <!-- F2 : Inscription (RegisterActivity) -->
     <string name="title_register">Créer un compte</string>
     <string name="register_headline">Rejoignez HabitFlow</string>
@@ -92,6 +94,7 @@
     <string name="error_password_short">Le mot de passe doit contenir au moins 6 caractères</string>
     <string name="error_password_mismatch">Les mots de passe ne correspondent pas</string>
     <string name="error_goal_required">Choisissez un objectif principal</string>
+    <string name="error_register_failed">Inscription impossible : cet e-mail est déjà utilisé.</string>
     <string name="toast_account_created">Compte créé ! Connectez-vous avec %1$s</string>
 
     <!-- F1 : Authentification (LoginActivity) -->
@@ -198,6 +201,10 @@
     <string name="profile_activity_title">Mon activité</string>
     <string name="format_profile_activity">%1$d habitude(s) suivie(s) · %2$d réalisée(s) aujourd\'hui</string>
     <string name="toast_default_reminder_saved">Rappel par défaut : %1$s</string>
+    <string name="profile_notifications">Notifications</string>
+    <string name="profile_notifications_hint">Recevoir les rappels de mes habitudes (enregistré, envoi réel dans une prochaine version)</string>
+    <string name="toast_notifications_on">Notifications activées</string>
+    <string name="toast_notifications_off">Notifications désactivées</string>
     <string name="action_logout">Se déconnecter</string>
     <string name="dialog_logout_title">Se déconnecter ?</string>
     <string name="dialog_logout_message">Vous devrez saisir à nouveau votre e-mail et votre mot de passe.</string>

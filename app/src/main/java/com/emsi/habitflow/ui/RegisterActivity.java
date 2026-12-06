@@ -1,7 +1,8 @@
 /*
  * Projet : HabitFlow
  * Fichier : RegisterActivity.java
- * Description : Interface d'inscription (F2) : création d'un compte et choix
+ * Description : Interface d'inscription (F2) : création d'un compte dans la
+ *               base SQLite (mot de passe haché et salé, e-mail unique) et choix
  *               de l'objectif principal ; renvoie l'e-mail saisi au Login
  * Responsable(s) :
  * - NOM Prénom
@@ -20,7 +21,7 @@ import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 
 import com.emsi.habitflow.R;
-import com.emsi.habitflow.data.UserRepository;
+import com.emsi.habitflow.data.DatabaseHelper;
 import com.emsi.habitflow.model.User;
 import com.emsi.habitflow.util.Extras;
 import com.emsi.habitflow.util.ValidationUtils;
@@ -109,7 +110,9 @@ public class RegisterActivity extends BaseActivity {
             showError(editEmail, R.string.error_email_invalid);
             return;
         }
-        if (UserRepository.getInstance().emailExists(email)) {
+        DatabaseHelper db = DatabaseHelper.getInstance(this);
+        // TODO multithreading : exécuter hors du thread UI
+        if (db.trouverUtilisateur(email) != null) {
             showError(editEmail, R.string.error_email_taken);
             return;
         }
@@ -130,7 +133,14 @@ public class RegisterActivity extends BaseActivity {
             return;
         }
 
-        UserRepository.getInstance().register(new User(name, email, password, goal));
+        // INSERT : -1 si l'insertion échoue (ex. e-mail déjà pris entre-temps -> contrainte UNIQUE)
+        // TODO multithreading : exécuter hors du thread UI
+        long id = db.ajouterUtilisateur(name, email, password, goal);
+        if (id == -1) {
+            showError(editEmail, R.string.error_email_taken);
+            Toast.makeText(this, R.string.error_register_failed, Toast.LENGTH_LONG).show();
+            return;
+        }
         Toast.makeText(this, getString(R.string.toast_account_created, email), Toast.LENGTH_LONG).show();
         returnToLogin(RESULT_OK);
     }

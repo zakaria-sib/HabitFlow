@@ -15,6 +15,7 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+import android.text.TextUtils;
 
 import androidx.annotation.Nullable;
 
@@ -26,6 +27,7 @@ import com.emsi.habitflow.util.ProgressCalculator;
 
 import java.util.Calendar;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Set;
 
 /**
@@ -139,6 +141,11 @@ public final class DatabaseHelper extends SQLiteOpenHelper {
                     + ", h." + COL_OBJECTIF_UNITE + ", h." + COL_OBJECTIF_SERIE
                     + ", h." + COL_RAPPEL_ACTIF + ", h." + COL_HEURE_RAPPEL + ", h." + COL_DATE_DEBUT;
 
+    /** Colonnes lues pour un utilisateur (jamais le hash ni le sel). */
+    private static final String[] USER_COLUMNS = {
+            COL_ID, COL_NOM_COMPLET, COL_EMAIL, COL_OBJECTIF_PRINCIPAL, COL_RAPPEL_DEFAUT, COL_NOTIFICATIONS
+    };
+
     private static DatabaseHelper instance;
 
     /** Instance partagée par toutes les activités (contexte de l'application). */
@@ -210,6 +217,116 @@ public final class DatabaseHelper extends SQLiteOpenHelper {
                 }
             }
         }
+    }
+
+    // =================================================================================
+    // Utilisateurs
+    // =================================================================================
+
+    /**
+     * Inscription : INSERT d'un utilisateur. Le mot de passe est haché avec un
+     * sel aléatoire ; seuls le sel et l'empreinte sont enregistrés.
+     *
+     * @return l'identifiant du compte, ou -1 en cas d'échec (notamment e-mail
+     * déjà utilisé : la contrainte UNIQUE fait échouer insert())
+     */
+    public long ajouterUtilisateur(String nomComplet, String email, String motDePasse, int objectif) {
+        SQLiteDatabase db = getWritableDatabase();
+        String sel = PasswordUtils.genererSel();
+        ContentValues values = new ContentValues();
+        values.put(COL_NOM_COMPLET, nomComplet);
+        values.put(COL_EMAIL, normaliserEmail(email));
+        values.put(COL_MOT_DE_PASSE_HASH, PasswordUtils.hacher(motDePasse, sel));
+        values.put(COL_SEL, sel);
+        values.put(COL_OBJECTIF_PRINCIPAL, User.goalCode(objectif));
+        // rappel_defaut et notifications : valeurs DEFAULT du schéma ('08:00', 1)
+        return db.insert(TABLE_UTILISATEUR, null, values);
+    }
+
+    /** Recherche d'un compte par e-mail avec query() (null si aucun). */
+    @Nullable
+    public User trouverUtilisateur(String email) {
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor cursor = db.query(TABLE_UTILISATEUR, USER_COLUMNS,
+                COL_EMAIL + " = ?", new String[]{normaliserEmail(email)},
+                null, null, null);
+        try {
+            return cursor.moveToFirst() ? lireUtilisateur(cursor) : null;
+        } finally {
+            cursor.close();
+        }
+    }
+
+    /** Lecture du compte connecté (identifiant mémorisé dans la session). */
+    @Nullable
+    public User trouverUtilisateurParId(long utilisateurId) {
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT " + TextUtils.join(", ", USER_COLUMNS) + " FROM " + TABLE_UTILISATEUR
+                + " WHERE " + COL_ID + " = ?", new String[]{String.valueOf(utilisateurId)});
+        try {
+            return cursor.moveToFirst() ? lireUtilisateur(cursor) : null;
+        } finally {
+            cursor.close();
+        }
+    }
+
+    /**
+     * Connexion : lit le sel et l'empreinte du compte (query()), recalcule
+     * l'empreinte du mot de passe saisi et compare.
+     *
+     * @return l'utilisateur si les identifiants sont corrects, sinon null
+     */
+    @Nullable
+    public User authentifier(String email, String motDePasse) {
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor cursor = db.query(TABLE_UTILISATEUR,
+                new String[]{COL_ID, COL_MOT_DE_PASSE_HASH, COL_SEL},
+                COL_EMAIL + " = ?", new String[]{normaliserEmail(email)},
+                null, null, null);
+        long id = -1;
+        try {
+            if (cursor.moveToFirst()) {
+                String hash = cursor.getString(cursor.getColumnIndexOrThrow(COL_MOT_DE_PASSE_HASH));
+                String sel = cursor.getString(cursor.getColumnIndexOrThrow(COL_SEL));
+                if (PasswordUtils.verifier(motDePasse, sel, hash)) {
+                    id = cursor.getLong(cursor.getColumnIndexOrThrow(COL_ID));
+                }
+            }
+        } finally {
+            cursor.close();
+        }
+        return id == -1 ? null : trouverUtilisateurParId(id);
+    }
+
+    /**
+     * Profil : UPDATE de l'heure de rappel par défaut et de l'option notifications.
+     *
+     * @return nombre de lignes modifiées (1 si succès)
+     */
+    public int modifierParametresUtilisateur(long utilisateurId, int heure, int minute, boolean notifications) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COL_RAPPEL_DEFAUT, DateUtils.toDbTime(heure, minute));
+        values.put(COL_NOTIFICATIONS, notifications ? 1 : 0);
+        return db.update(TABLE_UTILISATEUR, values, COL_ID + " = ?",
+                new String[]{String.valueOf(utilisateurId)});
+    }
+
+    /** E-mail sans espaces et en minuscules : « Demo@EMSI.ma » et « demo@emsi.ma » sont le même compte. */
+    private static String normaliserEmail(String email) {
+        return email == null ? "" : email.trim().toLowerCase(Locale.ROOT);
+    }
+
+    private static User lireUtilisateur(Cursor c) {
+        User user = new User(
+                c.getLong(c.getColumnIndexOrThrow(COL_ID)),
+                c.getString(c.getColumnIndexOrThrow(COL_NOM_COMPLET)),
+                c.getString(c.getColumnIndexOrThrow(COL_EMAIL)),
+                User.goalIndex(c.getString(c.getColumnIndexOrThrow(COL_OBJECTIF_PRINCIPAL))));
+        int[] time = DateUtils.fromDbTime(c.getString(c.getColumnIndexOrThrow(COL_RAPPEL_DEFAUT)), new int[]{8, 0});
+        user.setDefaultReminder(time[0], time[1]);
+        user.setNotificationsEnabled(c.getInt(c.getColumnIndexOrThrow(COL_NOTIFICATIONS)) == 1);
+        return user;
     }
 
     // =================================================================================
