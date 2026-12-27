@@ -2,7 +2,7 @@
 
 Application Android de gestion des habitudes quotidiennes : définition d'objectifs, suivi de progression, statistiques et rappels personnalisés.
 
-> **Module :** Développement Mobile — EMSI Marrakech, 4IIR, 2026–2027
+> **Module :** Développement Mobile EMSI Marrakech, 4IIR, 2026–2027
 > **Encadrante :** Prof. OUSSAHI Salma
 > **TP1 :** interfaces graphiques.
 > **Chapitre 3 :** persistance des données, avec SQLite et `SimpleCursorAdapter` (approche directe, sans Room). Les données sont conservées après la fermeture de l'application.
