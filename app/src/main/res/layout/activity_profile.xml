@@ -6,7 +6,7 @@
                 heure de rappel par défaut, option notifications et bouton de
                 déconnexion
   Responsable(s) :
-   - NOM Prénom
+   - LOUFRANI Youness
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

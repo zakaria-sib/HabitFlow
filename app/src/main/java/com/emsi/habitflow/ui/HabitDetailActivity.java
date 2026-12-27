@@ -7,7 +7,7 @@
  *               (insert / delete), modification et suppression confirmée par
  *               AlertDialog (supprimerHabitude)
  * Responsable(s) :
- * - NOM Prénom
+ * - ELJAATI Yahya
  */
 package com.emsi.habitflow.ui;
 

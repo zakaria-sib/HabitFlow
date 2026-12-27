@@ -5,7 +5,7 @@
  *               vérification des champs, authentification dans la base SQLite
  *               (mot de passe haché) et ouverture de la session
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
  */
 package com.emsi.habitflow.ui;
 

@@ -6,7 +6,7 @@
  *               SimpleCursorAdapter), filtre par catégorie, progression du
  *               jour, Options Menu et PopupMenu de chaque habitude
  * Responsable(s) :
- * - NOM Prénom
+ * - CHAFIQ Oussama
  */
 package com.emsi.habitflow.ui;
 

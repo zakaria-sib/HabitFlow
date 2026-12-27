@@ -4,7 +4,10 @@
   Fichier : bg_day_done.xml
   Description : Pastille ovale verte : jour réalisé dans l'historique
   Responsable(s) :
-   - NOM Prénom
+   - SIBOUSSE Zakaria
+   - CHAFIQ Oussama
+   - ELJAATI Yahya
+   - LOUFRANI Youness
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="oval">

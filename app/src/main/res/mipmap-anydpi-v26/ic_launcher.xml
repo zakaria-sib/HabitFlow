@@ -4,7 +4,10 @@
   Fichier : ic_launcher.xml
   Description : Icône adaptative de l'application (API 26+) : fond vert + feuille
   Responsable(s) :
-   - NOM Prénom
+   - SIBOUSSE Zakaria
+   - CHAFIQ Oussama
+   - ELJAATI Yahya
+   - LOUFRANI Youness
 -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/ic_launcher_background" />

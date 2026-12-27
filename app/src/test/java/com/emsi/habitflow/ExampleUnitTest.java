@@ -3,7 +3,10 @@
  * Fichier : ExampleUnitTest.java
  * Description : Test unitaire d'exemple généré par Android Studio (exécuté sur la JVM)
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
+ * - CHAFIQ Oussama
+ * - ELJAATI Yahya
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow;
 

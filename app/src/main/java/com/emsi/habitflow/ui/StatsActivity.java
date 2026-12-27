@@ -6,7 +6,7 @@
  *               (Spinner semaine / mois), meilleure et pire habitude, tableau
  *               récapitulatif construit dans un TableLayout
  * Responsable(s) :
- * - NOM Prénom
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.ui;
 

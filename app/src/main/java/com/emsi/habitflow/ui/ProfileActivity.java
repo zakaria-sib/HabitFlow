@@ -6,7 +6,7 @@
  *               enregistrées en base (update), déconnexion confirmée par
  *               AlertDialog (fermeture de la session)
  * Responsable(s) :
- * - NOM Prénom
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.ui;
 

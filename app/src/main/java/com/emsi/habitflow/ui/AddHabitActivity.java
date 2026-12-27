@@ -6,7 +6,7 @@
  *               (ajouterHabitude / modifierHabitude) ; activité choisie pour
  *               l'étude du cycle de vie et de la rotation de l'écran
  * Responsable(s) :
- * - NOM Prénom
+ * - ELJAATI Yahya
  */
 package com.emsi.habitflow.ui;
 

@@ -5,7 +5,10 @@
  *               les valeurs stockées en base (codes, jours) et de la
  *               planification des jours prévus
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
+ * - CHAFIQ Oussama
+ * - ELJAATI Yahya
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.model;
 

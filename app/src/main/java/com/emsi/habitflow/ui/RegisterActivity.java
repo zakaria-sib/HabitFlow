@@ -5,7 +5,7 @@
  *               base SQLite (mot de passe haché et salé, e-mail unique) et choix
  *               de l'objectif principal ; renvoie l'e-mail saisi au Login
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
  */
 package com.emsi.habitflow.ui;
 

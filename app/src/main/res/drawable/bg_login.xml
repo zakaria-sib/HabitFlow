@@ -4,7 +4,10 @@
   Fichier : bg_login.xml
   Description : Shape en dégradé vert plein écran de l'écran de connexion
   Responsable(s) :
-   - NOM Prénom
+   - SIBOUSSE Zakaria
+   - CHAFIQ Oussama
+   - ELJAATI Yahya
+   - LOUFRANI Youness
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">

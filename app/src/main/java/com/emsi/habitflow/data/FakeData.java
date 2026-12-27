@@ -5,7 +5,10 @@
  *               réalisations) insérées une seule fois dans la base SQLite par
  *               DatabaseHelper.onCreate()
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
+ * - CHAFIQ Oussama
+ * - ELJAATI Yahya
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.data;
 

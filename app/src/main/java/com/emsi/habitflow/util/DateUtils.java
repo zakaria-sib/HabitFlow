@@ -5,7 +5,10 @@
  *               et heures (format français à l'écran, formats yyyy-MM-dd et
  *               HH:mm dans la base SQLite)
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
+ * - CHAFIQ Oussama
+ * - ELJAATI Yahya
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.util;
 

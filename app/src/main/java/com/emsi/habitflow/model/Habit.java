@@ -5,7 +5,10 @@
  *               rappel, date de début), planification des jours prévus et
  *               conversions vers les codes stockés dans SQLite
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
+ * - CHAFIQ Oussama
+ * - ELJAATI Yahya
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.model;
 
