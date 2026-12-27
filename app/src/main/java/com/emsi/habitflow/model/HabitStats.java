@@ -4,7 +4,7 @@
  * Description : Résultat statistique d'une habitude sur une période (jours
  *               réalisés, jours prévus, taux, série actuelle)
  * Responsable(s) :
- * - NOM Prénom
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.model;
 

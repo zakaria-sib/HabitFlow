@@ -4,7 +4,7 @@
  * Description : Hachage des mots de passe (SHA-256 + sel aléatoire propre à
  *               chaque utilisateur) et vérification lors de la connexion
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
  */
 package com.emsi.habitflow.util;
 

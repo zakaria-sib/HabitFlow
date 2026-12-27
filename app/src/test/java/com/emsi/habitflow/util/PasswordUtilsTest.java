@@ -3,7 +3,7 @@
  * Fichier : PasswordUtilsTest.java
  * Description : Tests unitaires (JVM) du hachage salé des mots de passe
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
  */
 package com.emsi.habitflow.util;
 

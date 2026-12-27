@@ -5,7 +5,7 @@
  *               réalisation lues dans la table realisation : série actuelle,
  *               meilleure série, jours prévus / réalisés, taux
  * Responsable(s) :
- * - NOM Prénom
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.util;
 

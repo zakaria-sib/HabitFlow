@@ -4,7 +4,7 @@
  * Description : Tests unitaires (JVM) du calcul des séries, des jours prévus
  *               et des taux à partir d'une liste de dates de réalisation
  * Responsable(s) :
- * - NOM Prénom
+ * - LOUFRANI Youness
  */
 package com.emsi.habitflow.util;
 

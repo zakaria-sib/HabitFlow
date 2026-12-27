@@ -6,7 +6,7 @@
  *               ViewBinder pour la mise en forme, bindView() pour la CheckBox
  *               « fait », l'icône, la série et le bouton « ⋮ »
  * Responsable(s) :
- * - NOM Prénom
+ * - CHAFIQ Oussama
  */
 package com.emsi.habitflow.adapter;
 

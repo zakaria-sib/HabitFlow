@@ -4,7 +4,7 @@
  * Description : Tests unitaires (JVM) des formats de stockage SQLite
  *               (yyyy-MM-dd et HH:mm)
  * Responsable(s) :
- * - NOM Prénom
+ * - ELJAATI Yahya
  */
 package com.emsi.habitflow.util;
 

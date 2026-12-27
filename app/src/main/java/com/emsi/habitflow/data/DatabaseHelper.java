@@ -6,7 +6,8 @@
  *               méthodes CRUD des utilisateurs, habitudes et réalisations,
  *               requêtes de statistiques
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
+ * - ELJAATI Yahya
  */
 package com.emsi.habitflow.data;
 

@@ -4,7 +4,7 @@
  * Description : Session de l'utilisateur connecté, mémorisée dans les
  *               SharedPreferences (identifiant de l'utilisateur)
  * Responsable(s) :
- * - NOM Prénom
+ * - SIBOUSSE Zakaria
  */
 package com.emsi.habitflow.data;
 
